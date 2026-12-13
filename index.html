@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio | Infraestructura de red y cableado estructurado</title>
+<meta name="description" content="Ingeniero en Telecomunicaciones y Electrónica. Cableado estructurado, fibra óptica y certificación de enlaces, en camino hacia redes y ciberseguridad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F4F6; --panel:#E3E9ED; --ink:#12202B; --muted:#4A5B68;
+  --jacket:#1B5FBF; --fiber:#F2B705; --aqua:#22A6A6; --line:#C5D0D8;
+  --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--jacket)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--fiber);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:1.25rem;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem;align-items:baseline}
+nav strong{font:600 1.25rem var(--head);margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--jacket);text-decoration:underline}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;letter-spacing:-.01em;max-width:16ch}
+h2{font-size:2rem;font-weight:600;margin-bottom:1.25rem}
+h3{font-size:1.4rem;font-weight:600}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+.hero{padding:4rem 0 3rem;border-top:0}
+.lead{font-size:1.2rem;max-width:40rem;color:var(--muted);margin:1.25rem 0 1.75rem}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:3px;font-weight:600;text-decoration:none;border:2px solid var(--jacket)}
+.btn.primary{background:var(--jacket);color:#fff}
+.btn.ghost{color:var(--jacket)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+/* patch panel: elemento memorable */
+.panel{margin-top:2.75rem;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.9rem 1rem 1rem;max-width:44rem}
+.panel p{margin:0 0 .6rem;font-size:.9rem;color:var(--muted)}
+.ports{display:grid;grid-template-columns:repeat(12,1fr);gap:.4rem}
+.port{aspect-ratio:1/1.1;background:var(--ink);border-radius:2px;border-bottom:5px solid var(--jacket);position:relative}
+.port::after{content:"";position:absolute;inset:22% 18% 30%;background:#2B3B48;border-radius:1px}
+.port.f{border-bottom-color:var(--fiber)}
+.port.a{border-bottom-color:var(--aqua)}
+.port.live::before{content:"";position:absolute;top:6%;right:8%;width:.45rem;height:.45rem;border-radius:50%;background:#3DDC84;animation:blink 1.6s steps(2,jump-none) 6}
+@keyframes blink{50%{opacity:.25}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.ports{grid-template-columns:repeat(6,1fr)}}
+.row{border-left:4px solid var(--jacket);padding:.1rem 0 .1rem 1.1rem;margin-bottom:1.75rem}
+.row.f{border-left-color:var(--fiber)}
+.row.a{border-left-color:var(--aqua)}
+.row p{margin:.35rem 0 0}
+.meta{color:var(--muted);font-size:.95rem}
+dl{margin:0;display:grid;grid-template-columns:11rem 1fr;gap:.6rem 1.5rem}
+dt{font-weight:600}
+dd{margin:0}
+@media(max-width:620px){dl{grid-template-columns:1fr}dt{margin-top:.6rem}}
+.tag{display:inline-block;font-size:.85rem;font-weight:600;padding:.1rem .6rem;border:1px solid var(--muted);border-radius:99px;color:var(--muted);margin-left:.5rem;vertical-align:middle}
+.note{background:#FFF6D6;border:1px dashed #B58A00;padding:.7rem 1rem;border-radius:3px;font-size:.95rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.port.live::before{animation:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <strong>Luis Daniel Lira Anzures</strong>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#laboratorios">Laboratorios</a>
+    <a href="#formacion">Formación</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1>Infraestructura de red, desde la capa física</h1>
+    <p class="lead">Ingeniero en Telecomunicaciones y Electrónica. Instalo y certifico cableado estructurado y fibra óptica en plantas industriales, y estoy construyendo mi camino hacia redes y ciberseguridad.</p>
+    <div class="cta">
+      <a class="btn primary" href="#experiencia">Ver mi experiencia</a>
+      <a class="btn ghost" href="#contacto">Contactarme</a>
+    </div>
+    <div class="panel" aria-hidden="true">
+      <p>Cada red empieza en un puerto bien instalado.</p>
+      <div class="ports">
+        <span class="port"></span><span class="port live"></span><span class="port"></span><span class="port"></span>
+        <span class="port f"></span><span class="port f live"></span><span class="port"></span><span class="port"></span>
+        <span class="port a"></span><span class="port"></span><span class="port live"></span><span class="port"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <div class="wrap grid2">
+    <div>
+      <h2>Sobre mí</h2>
+      <p>Soy egresado de Ingeniería en Telecomunicaciones y Electrónica por la UNITEC. Trabajo como auxiliar de cableado en Consultiva, donde participo en proyectos de infraestructura de red en empresas de manufactura y alimentos a lo largo de la república.</p>
+      <p>Conozco la red desde el cable hasta el rack. Mi objetivo es crecer hacia ingeniería de redes y ciberseguridad, y por eso estoy reforzando mi base con CCNA, laboratorios prácticos y una maestría que inicio en enero de 2027.</p>
+    </div>
+    <div>
+      <h2>De un vistazo</h2>
+      <dl>
+        <dt>Hoy</dt><dd>Auxiliar de cableado en Consultiva</dd>
+        <dt>Siguiente paso</dt><dd>Ingeniería de redes y ciberseguridad</dd>
+        <dt>Formación</dt><dd>Egresado de Ing. en Telecomunicaciones y Electrónica, UNITEC</dd>
+        <dt>Estudiando</dt><dd>CCNA, Packet Tracer, Wireshark, Linux</dd>
+        <dt>Disponibilidad</dt><dd>Trabajo en proyectos en toda la república</dd>
+        <dt>Idioma</dt><dd>Español</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <h2>Experiencia en campo</h2>
+    <p class="meta">Consultiva · Auxiliar de cableado · Proyectos en plantas de manufactura y alimentos</p>
+    
+    <br>
+
+    <article class="row">
+      <h3>Red de datos y CCTV, 52 nodos</h3>
+      <p class="meta">Planta industrial</p>
+      <p>Instalé y ponché cableado UTP, etiqueté nodos, monté patch panels en racks y certifiqué enlaces con Fluke. Los nodos combinaron datos y cámaras de videovigilancia.</p>
+    </article>
+
+    <article class="row f">
+      <h3>Tendido de fibra óptica hacia OLT</h3>
+      <p class="meta">Postería, 200 a 250 m</p>
+      <p>Participé en el tendido de fibra por postería hacia una OLT, una infraestructura típica de redes PON. Trabajé con el kit de fibra óptica para preparar y terminar los enlaces.</p>
+    </article>
+
+    <article class="row a">
+      <h3>Enlaces troncales MDF a IDF</h3>
+      <p class="meta">De 30 a 50 m por enlace</p>
+      <p>Tendí y terminé fibra entre el cuarto principal de telecomunicaciones (MDF) y los intermedios (IDF), con canalización en tubería y charola.</p>
+    </article>
+
+    <p class="meta">Clientes del sector: alimentos y bebidas, envases, plásticos y manufactura de consumo.</p>
+  </div>
+</section>
+
+<section id="habilidades">
+  <div class="wrap">
+    <h2>Habilidades técnicas</h2>
+    <dl>
+      <dt>Capa física (OSI 1)</dt><dd>Cableado estructurado UTP, fibra óptica, ponchado, terminación, etiquetado, patch panels y racks, canalización en tubería y charola</dd>
+      <dt>Certificación</dt><dd>Prueba y certificación de enlaces con equipo Fluke</dd>
+      <dt>Materiales</dt><dd>Soluciones Panduit y kit de fibra óptica</dd>
+      <dt>Electrónica</dt><dd>Proyectos con microcontroladores e IoT (documentación en preparación)</dd>
+      <dt>En desarrollo</dt><dd>Direccionamiento IP, VLANs, enrutamiento, ACLs, análisis de tráfico, Linux y scripting</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="laboratorios">
+  <div class="wrap">
+    <h2>Laboratorios y proyectos</h2>
+    <p class="lead" style="margin-top:0">Aquí documento lo que aprendo. Cada laboratorio tendrá su repositorio con diagrama, configuración y explicación por capas del modelo OSI.</p>
+
+    <article class="row">
+      <h3>Red empresarial con VLANs y ACLs <span class="tag">En construcción</span></h3>
+      <p>Packet Tracer: segmentación con VLANs, enrutamiento entre VLANs, DHCP y listas de control de acceso.</p>
+      <p><a href="#">Repositorio (próximamente)</a></p>
+    </article>
+
+    <article class="row f">
+      <h3>Análisis de tráfico con Wireshark <span class="tag">En construcción</span></h3>
+      <p>Capturas de ARP, DHCP, DNS y el saludo de tres vías de TCP, explicadas capa por capa.</p>
+      <p><a href="#">Repositorio (próximamente)</a></p>
+    </article>
+
+    <article class="row a">
+      <h3>Proyecto de electrónica e IoT <span class="tag">En construcción</span></h3>
+      <p>Documentación de un proyecto existente: esquema, código y fotos del prototipo.</p>
+      <p><a href="#">Repositorio (próximamente)</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="formacion">
+  <div class="wrap">
+    <h2>Formación y certificaciones</h2>
+    <dl>
+      <dt>Licenciatura</dt><dd>Ingeniería en Telecomunicaciones y Electrónica, UNITEC (egresado)</dd>
+      <dt>Maestría</dt><dd>En curso, ingreso en enero de 2027</dd>
+      <dt>Cisco</dt><dd>Cursos introductorios de CCNA</dd>
+      <dt>Capacitación</dt><dd>Capacítate para el empleo</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <h2>Contacto</h2>
+    <p>¿Tienes un proyecto de infraestructura o una vacante de redes? Escríbeme.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:TU_CORREO@ejemplo.com">LDanielLiraA.hotmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/TU-PERFIL">luis-daniel-lira10</a>
+      <a class="btn ghost" href="CV.pdf">Descargar CV</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 TU NOMBRE. Hecho con HTML y publicado en GitHub Pages.</div>
+</footer>
+
+</body>
+</html>
