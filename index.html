@@ -74,6 +74,29 @@ dd{margin:0}
 .tag{display:inline-block;font-size:.85rem;font-weight:600;padding:.1rem .6rem;border:1px solid var(--muted);border-radius:99px;color:var(--muted);margin-left:.5rem;vertical-align:middle}
 .note{background:#FFF6D6;border:1px dashed #B58A00;padding:.7rem 1rem;border-radius:3px;font-size:.95rem}
 footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+
+/* gabinete MDF */
+.sp-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.mdf-in{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,#0E1820 0,#050607 70%);animation:lightOn 1s ease .9s both}
+.rail{position:absolute;top:0;bottom:0;width:16px;background:repeating-linear-gradient(180deg,#000 0 7px,#1D262E 7px 21px)}
+.rail.a{left:8%}.rail.b{right:8%}
+.unit{position:absolute;left:12%;right:12%;height:2.6rem;border:1px solid #26313A;background:#0B0F13;overflow:hidden}
+.unit::before{content:"";position:absolute;inset:.45rem .8rem 1rem;background:repeating-linear-gradient(90deg,#1E2A33 0 18px,transparent 18px 26px)}
+.unit::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.3rem;height:5px;background:radial-gradient(circle,#3DDC84 2px,transparent 3px) 0 0/26px 100% repeat-x;animation:blink 1.6s steps(2,jump-none) infinite}
+.u1{top:8%}.u2{top:17%}.u3{bottom:17%}.u4{bottom:8%}
+.u2::after{animation-delay:.4s}.u3::after{animation-delay:.8s}.u4::after{animation-delay:1.2s}
+.door{position:absolute;top:0;bottom:0;width:50%;z-index:3;background:linear-gradient(180deg,#1B2128,#141A20);box-shadow:inset 0 0 0 3px #2A343D,0 0 50px rgba(0,0,0,.8)}
+.door.l{left:0;transform-origin:left center;animation:doorL 1.5s cubic-bezier(.55,0,.2,1) .9s forwards}
+.door.r{right:0;transform-origin:right center;animation:doorR 1.5s cubic-bezier(.55,0,.2,1) .9s forwards}
+.vents{position:absolute;inset:16% 16% 26%;border:2px solid #2A343D;border-radius:4px;background:radial-gradient(circle,#030405 1.6px,transparent 2.2px) 0 0/13px 13px}
+.plate{position:absolute;top:6%;left:10%;font:600 1.1rem var(--head);letter-spacing:.14em;color:var(--fiber);border:2px solid var(--fiber);padding:.1rem .6rem;border-radius:2px}
+.handle{position:absolute;top:44%;width:10px;height:6.5rem;border-radius:5px;background:linear-gradient(90deg,#AAB6C1,#6F7C88)}
+.door.l .handle{right:14px}.door.r .handle{left:14px}
+.lock{position:absolute;left:14px;top:calc(44% + 7.4rem);width:10px;height:10px;border-radius:50%;background:#E5484D;box-shadow:0 0 8px #E5484D;animation:unlock .2s ease .5s forwards}
+@keyframes doorL{to{transform:rotateY(-108deg)}}
+@keyframes doorR{to{transform:rotateY(108deg)}}
+@keyframes lightOn{from{filter:brightness(.15)}to{filter:brightness(1)}}
+@keyframes unlock{to{background:#3DDC84;box-shadow:0 0 8px #3DDC84}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.port.live::before{animation:none}}
 
 /* menú: barra que se desliza */
@@ -92,15 +115,15 @@ h2::before{left:7rem;bottom:-3px;width:9px;height:9px;border-radius:50%;transfor
 .show-all .rv{opacity:1!important;transform:none!important}
 /* bienvenida */
 #splash{display:none}
-.js #splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center;transition:opacity .7s ease,visibility .7s;animation:spFail .1s 7s forwards}
+.js #splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center;perspective:1400px;overflow:hidden;transition:opacity .7s ease,visibility .7s;animation:spFail .1s 9s forwards}
 #splash.out{opacity:0;visibility:hidden;pointer-events:none}
 html.locked{overflow:hidden}
 .sp-text{font:600 clamp(2.4rem,8vw,5rem)/1.05 var(--head);max-width:18ch}
 .sp-text .w{display:inline-block;white-space:nowrap}
-.sp-text .w span{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(8px);animation:letter .6s ease forwards;animation-delay:calc(var(--i)*45ms + 250ms)}
+.sp-text .w span{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(8px);animation:letter .6s ease forwards;animation-delay:calc(var(--i)*45ms + 1700ms)}
 .sp-cable{position:relative;width:min(70vw,22rem);height:3px;margin-top:1.75rem;background:var(--line)}
-.sp-cable i{position:absolute;inset:0;background:linear-gradient(90deg,var(--jacket),var(--aqua));transform:scaleX(0);transform-origin:left;animation:grow 1.6s ease .4s forwards}
-.sp-cable::after{content:"";position:absolute;right:-6px;top:-4px;width:11px;height:11px;border-radius:50%;background:#17301F;animation:ledon .3s ease 2s forwards}
+.sp-cable i{position:absolute;inset:0;background:linear-gradient(90deg,var(--jacket),var(--aqua));transform:scaleX(0);transform-origin:left;animation:grow 1.6s ease 2.4s forwards}
+.sp-cable::after{content:"";position:absolute;right:-6px;top:-4px;width:11px;height:11px;border-radius:50%;background:#17301F;animation:ledon .3s ease 4s forwards}
 @keyframes letter{to{opacity:1;transform:none;filter:none}}
 @keyframes grow{to{transform:scaleX(1)}}
 @keyframes ledon{to{background:#3DDC84;box-shadow:0 0 10px #3DDC84}}
@@ -116,8 +139,13 @@ html.locked{overflow:hidden}
 </head>
 <body>
 <div id="splash" aria-hidden="true">
-  <div class="sp-text" id="spText">Welcome to my portfolio website</div>
-  <div class="sp-cable"><i></i></div>
+  <div class="mdf-in"><i class="rail a"></i><i class="rail b"></i><i class="unit u1"></i><i class="unit u2"></i><i class="unit u3"></i><i class="unit u4"></i></div>
+  <div class="sp-center">
+    <div class="sp-text" id="spText">Welcome to my portfolio website</div>
+    <div class="sp-cable"><i></i></div>
+  </div>
+  <div class="door l"><span class="plate">MDF</span><span class="vents"></span><i class="handle"></i></div>
+  <div class="door r"><span class="vents"></span><i class="handle"></i><i class="lock"></i></div>
 </div>
 
 <nav aria-label="Principal">
@@ -319,7 +347,7 @@ html.locked{overflow:hidden}
       setTimeout(function(){sp.remove();},800);
       setTimeout(startReveals,350);
     }
-    setTimeout(close,3300);
+    setTimeout(close,5400);
     sp.addEventListener('click',close);
     d.addEventListener('keydown',close,{once:true});
   }
