@@ -18,7 +18,7 @@
   --body:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
 a{color:var(--jacket)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--fiber);outline-offset:3px}
@@ -75,28 +75,6 @@ dd{margin:0}
 .note{background:#FFF6D6;border:1px dashed #B58A00;padding:.7rem 1rem;border-radius:3px;font-size:.95rem}
 footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 
-/* gabinete MDF */
-.sp-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
-.mdf-in{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,#0E1820 0,#050607 70%);animation:lightOn 1s ease .9s both}
-.rail{position:absolute;top:0;bottom:0;width:16px;background:repeating-linear-gradient(180deg,#000 0 7px,#1D262E 7px 21px)}
-.rail.a{left:8%}.rail.b{right:8%}
-.unit{position:absolute;left:12%;right:12%;height:2.6rem;border:1px solid #26313A;background:#0B0F13;overflow:hidden}
-.unit::before{content:"";position:absolute;inset:.45rem .8rem 1rem;background:repeating-linear-gradient(90deg,#1E2A33 0 18px,transparent 18px 26px)}
-.unit::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.3rem;height:5px;background:radial-gradient(circle,#3DDC84 2px,transparent 3px) 0 0/26px 100% repeat-x;animation:blink 1.6s steps(2,jump-none) infinite}
-.u1{top:8%}.u2{top:17%}.u3{bottom:17%}.u4{bottom:8%}
-.u2::after{animation-delay:.4s}.u3::after{animation-delay:.8s}.u4::after{animation-delay:1.2s}
-.door{position:absolute;top:0;bottom:0;width:50%;z-index:3;background:linear-gradient(180deg,#1B2128,#141A20);box-shadow:inset 0 0 0 3px #2A343D,0 0 50px rgba(0,0,0,.8)}
-.door.l{left:0;transform-origin:left center;animation:doorL 1.5s cubic-bezier(.55,0,.2,1) .9s forwards}
-.door.r{right:0;transform-origin:right center;animation:doorR 1.5s cubic-bezier(.55,0,.2,1) .9s forwards}
-.vents{position:absolute;inset:16% 16% 26%;border:2px solid #2A343D;border-radius:4px;background:radial-gradient(circle,#030405 1.6px,transparent 2.2px) 0 0/13px 13px}
-.plate{position:absolute;top:6%;left:10%;font:600 1.1rem var(--head);letter-spacing:.14em;color:var(--fiber);border:2px solid var(--fiber);padding:.1rem .6rem;border-radius:2px}
-.handle{position:absolute;top:44%;width:10px;height:6.5rem;border-radius:5px;background:linear-gradient(90deg,#AAB6C1,#6F7C88)}
-.door.l .handle{right:14px}.door.r .handle{left:14px}
-.lock{position:absolute;left:14px;top:calc(44% + 7.4rem);width:10px;height:10px;border-radius:50%;background:#E5484D;box-shadow:0 0 8px #E5484D;animation:unlock .2s ease .5s forwards}
-@keyframes doorL{to{transform:rotateY(-108deg)}}
-@keyframes doorR{to{transform:rotateY(108deg)}}
-@keyframes lightOn{from{filter:brightness(.15)}to{filter:brightness(1)}}
-@keyframes unlock{to{background:#3DDC84;box-shadow:0 0 8px #3DDC84}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.port.live::before{animation:none}}
 
 /* menú: barra que se desliza */
@@ -115,15 +93,15 @@ h2::before{left:7rem;bottom:-3px;width:9px;height:9px;border-radius:50%;transfor
 .show-all .rv{opacity:1!important;transform:none!important}
 /* bienvenida */
 #splash{display:none}
-.js #splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center;perspective:1400px;overflow:hidden;transition:opacity .7s ease,visibility .7s;animation:spFail .1s 9s forwards}
+.js #splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center;transition:opacity .7s ease,visibility .7s;animation:spFail .1s 7s forwards}
 #splash.out{opacity:0;visibility:hidden;pointer-events:none}
 html.locked{overflow:hidden}
 .sp-text{font:600 clamp(2.4rem,8vw,5rem)/1.05 var(--head);max-width:18ch}
 .sp-text .w{display:inline-block;white-space:nowrap}
-.sp-text .w span{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(8px);animation:letter .6s ease forwards;animation-delay:calc(var(--i)*45ms + 1700ms)}
+.sp-text .w span{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(8px);animation:letter .6s ease forwards;animation-delay:calc(var(--i)*50ms + 300ms)}
 .sp-cable{position:relative;width:min(70vw,22rem);height:3px;margin-top:1.75rem;background:var(--line)}
-.sp-cable i{position:absolute;inset:0;background:linear-gradient(90deg,var(--jacket),var(--aqua));transform:scaleX(0);transform-origin:left;animation:grow 1.6s ease 2.4s forwards}
-.sp-cable::after{content:"";position:absolute;right:-6px;top:-4px;width:11px;height:11px;border-radius:50%;background:#17301F;animation:ledon .3s ease 4s forwards}
+.sp-cable i{position:absolute;inset:0;background:linear-gradient(90deg,var(--jacket),var(--aqua));transform:scaleX(0);transform-origin:left;animation:grow 1.4s ease 1.4s forwards}
+.sp-cable::after{content:"";position:absolute;right:-6px;top:-4px;width:11px;height:11px;border-radius:50%;background:#17301F;animation:ledon .3s ease 2.8s forwards}
 @keyframes letter{to{opacity:1;transform:none;filter:none}}
 @keyframes grow{to{transform:scaleX(1)}}
 @keyframes ledon{to{background:#3DDC84;box-shadow:0 0 10px #3DDC84}}
@@ -139,13 +117,8 @@ html.locked{overflow:hidden}
 </head>
 <body>
 <div id="splash" aria-hidden="true">
-  <div class="mdf-in"><i class="rail a"></i><i class="rail b"></i><i class="unit u1"></i><i class="unit u2"></i><i class="unit u3"></i><i class="unit u4"></i></div>
-  <div class="sp-center">
-    <div class="sp-text" id="spText">Welcome to my portfolio website</div>
-    <div class="sp-cable"><i></i></div>
-  </div>
-  <div class="door l"><span class="plate">MDF</span><span class="vents"></span><i class="handle"></i></div>
-  <div class="door r"><span class="vents"></span><i class="handle"></i><i class="lock"></i></div>
+  <div class="sp-text" id="spText">Welcome to my portfolio website</div>
+  <div class="sp-cable"><i></i></div>
 </div>
 
 <nav aria-label="Principal">
@@ -283,18 +256,18 @@ html.locked{overflow:hidden}
     <h2>Contacto</h2>
     <p>¿Tienes un proyecto de infraestructura o una vacante de redes? Escríbeme.</p>
     <div class="cta">
-      <a class="btn primary icon" href="mailto:LDanielLiraA@hotmail.com" aria-label="Correo electrónico" title="LDanielLiraA@hotmail.com">
+      <a class="btn ghost icon" href="https://www.linkedin.com/in/luis-daniel-lira10/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">in</a>
+      <a class="btn ghost icon" href="mailto:LDanielLiraA@hotmail.com" aria-label="Correo electrónico" title="LDanielLiraA@hotmail.com">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
       </a>
-      <a class="btn ghost" href="CV.LuisDaniel.pdf" target="_blank" rel="noopener noreferrer">CV</a>
-      <a class="btn ghost icon" href="https://www.linkedin.com/in/luis-daniel-lira10/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">in</a>
       <a class="btn ghost icon" href="https://github.com/LuisDaniel-Reds" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
+      <a class="btn ghost icon" href="https://www.facebook.com/dany.liraanzures" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">f</a>
       <a class="btn ghost icon" href="https://wa.me/525664086214?text=Hola%20Luis%20Daniel%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path d="M8.5 7.5c.3 2.9 3.6 6.2 6.5 6.5l1.6-1.6-2.2-1.1-1 1c-1-.4-2.1-1.5-2.5-2.5l1-1-1.1-2.2z" fill="currentColor" stroke="none"/></svg>
       </a>
-      <a class="btn ghost icon" href="https://www.facebook.com/dany.liraanzures" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">f</a>
+      <a class="btn ghost icon" href="CV.LuisDaniel.pdf" target="_blank" rel="noopener noreferrer" aria-label="Currículum (CV)" title="CV">CV</a>
     </div>
   </div>
 </section>
@@ -347,7 +320,7 @@ html.locked{overflow:hidden}
       setTimeout(function(){sp.remove();},800);
       setTimeout(startReveals,350);
     }
-    setTimeout(close,5400);
+    setTimeout(close,4300);
     sp.addEventListener('click',close);
     d.addEventListener('keydown',close,{once:true});
   }
