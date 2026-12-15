@@ -10,8 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F1F4F6; --panel:#E3E9ED; --ink:#12202B; --muted:#4A5B68;
-  --jacket:#1B5FBF; --fiber:#F2B705; --aqua:#22A6A6; --line:#C5D0D8;
+  color-scheme:dark;
+  --bg:#050607; --panel:#12171C; --ink:#EAF0F4; --muted:#A3B1BC;
+  --jacket:#5B9BFF; --btn:#2F6FE0; --fiber:#F2B705; --aqua:#2CC4C4; --line:#242D35;
   --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --body:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
@@ -35,15 +36,18 @@ section{padding:3.5rem 0;border-top:1px solid var(--line)}
 .lead{font-size:1.2rem;max-width:40rem;color:var(--muted);margin:1.25rem 0 1.75rem}
 .cta{display:flex;gap:.75rem;flex-wrap:wrap}
 .btn{display:inline-block;padding:.7rem 1.25rem;border-radius:3px;font-weight:600;text-decoration:none;border:2px solid var(--jacket)}
-.btn.primary{background:var(--jacket);color:#fff}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
 .btn.ghost{color:var(--jacket)}
-.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.icon{width:3.1rem;height:3.1rem;padding:0;display:inline-flex;align-items:center;justify-content:center;font:700 1.3rem/1 Arial,Helvetica,sans-serif;letter-spacing:-.04em}
+.btn.icon svg{width:1.5rem;height:1.5rem}
+.cta{align-items:center}
+.btn:hover{background:#fff;border-color:#fff;color:#000}
 /* patch panel: elemento memorable */
 .panel{margin-top:2.75rem;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.9rem 1rem 1rem;max-width:44rem}
 .panel p{margin:0 0 .6rem;font-size:.9rem;color:var(--muted)}
 .ports{display:grid;grid-template-columns:repeat(12,1fr);gap:.4rem}
-.port{aspect-ratio:1/1.1;background:var(--ink);border-radius:2px;border-bottom:5px solid var(--jacket);position:relative}
-.port::after{content:"";position:absolute;inset:22% 18% 30%;background:#2B3B48;border-radius:1px}
+.port{aspect-ratio:1/1.1;background:#000;border-radius:2px;border-bottom:5px solid var(--jacket);position:relative}
+.port::after{content:"";position:absolute;inset:22% 18% 30%;background:#1E2830;border-radius:1px}
 .port.f{border-bottom-color:var(--fiber)}
 .port.a{border-bottom-color:var(--aqua)}
 .port.live::before{content:"";position:absolute;top:6%;right:8%;width:.45rem;height:.45rem;border-radius:50%;background:#3DDC84;animation:blink 1.6s steps(2,jump-none) 6}
@@ -203,8 +207,12 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
     <p>¿Tienes un proyecto de infraestructura o una vacante de redes? Escríbeme.</p>
     <div class="cta">
       <a class="btn primary" href="mailto:LDanielLiraA@hotmail.com">LDanielLiraA@hotmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/luis-daniel-lira10/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a class="btn ghost" href="CV.LuisDaniel.pdf" target="_blank" rel="noopener noreferrer">Descargar CV</a>
+      <a class="btn ghost icon" href="https://www.linkedin.com/in/luis-daniel-lira10/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">in</a>
+      <a class="btn ghost icon" href="https://wa.me/525664086214?text=Hola%20Luis%20Daniel%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path d="M8.5 7.5c.3 2.9 3.6 6.2 6.5 6.5l1.6-1.6-2.2-1.1-1 1c-1-.4-2.1-1.5-2.5-2.5l1-1-1.1-2.2z" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="btn ghost icon" href="https://www.facebook.com/dany.liraanzures" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">f</a>
     </div>
   </div>
 </section>
