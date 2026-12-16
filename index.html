@@ -73,9 +73,22 @@ dd{margin:0}
 @media(max-width:620px){dl{grid-template-columns:1fr}dt{margin-top:.6rem}}
 .tag{display:inline-block;font-size:.85rem;font-weight:600;padding:.1rem .6rem;border:1px solid var(--muted);border-radius:99px;color:var(--muted);margin-left:.5rem;vertical-align:middle}
 .note{background:#FFF6D6;border:1px dashed #B58A00;padding:.7rem 1rem;border-radius:3px;font-size:.95rem}
+
+/* tarjetas visuales de diplomas */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.1rem;margin-top:2rem}
+.cert-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--jacket);border-radius:4px;padding:.85rem;display:flex;flex-direction:column;gap:.55rem}
+.cert-card.f{border-left-color:var(--fiber)}
+.cert-card.a{border-left-color:var(--aqua)}
+.cert-thumb{display:block;border-radius:3px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/10}
+.cert-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.cert-thumb:hover img{transform:scale(1.03)}
+.cert-card h3{font-size:1.15rem}
+.cert-card .meta{margin:0;font-size:.88rem}
+.cert-card .cert-link{margin-top:auto;font-size:.92rem;font-weight:500}
+
 footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.port.live::before{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.port.live::before{animation:none}.cert-thumb img{transition:none}}
 
 /* menú: barra que se desliza */
 .navline{position:absolute;left:0;top:0;height:2px;width:0;background:var(--jacket);opacity:0;pointer-events:none;transition:transform .35s ease,width .35s ease,opacity .2s}
@@ -245,20 +258,56 @@ html.locked{overflow:hidden}
     <dl>
       <dt>Licenciatura</dt><dd>Ingeniería en Telecomunicaciones y Electrónica, UNITEC (egresado)</dd>
       <dt>Maestría</dt><dd>En curso, ingreso en enero de 2027</dd>
-      <dt>Cisco</dt>
-      <dd>
-        Cursos y certificaciones de redes —
-        <a href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer">Introduction to Networks</a> ·
-        <a href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer">Switching, Routing &amp; Wireless Essentials</a> ·
-        <a href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer">CCNAv7 Switching &amp; Routing</a>
-      </dd>
-      <dt>Capacítate para el empleo</dt>
-      <dd>
-        Diplomas técnicos —
-        <a href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer">Cableado estructurado</a> ·
-        <a href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer">Redes IP</a>
-      </dd>
+      <dt>Cisco</dt><dd>Cursos y certificaciones de redes (Introduction to Networks, SRWE, CCNAv7)</dd>
+      <dt>Capacítate para el empleo</dt><dd>Diplomas técnicos en infraestructura y redes IP</dd>
     </dl>
+
+    <div class="certs-grid">
+      <article class="cert-card">
+        <a class="cert-thumb" href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Introduction to Networks">
+          <img src="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" alt="Diploma Cisco Introduction to Networks" loading="lazy">
+        </a>
+        <h3>Introduction to Networks</h3>
+        <p class="meta">Cisco Networking Academy</p>
+        <p class="cert-link"><a href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
+      </article>
+
+      <article class="cert-card">
+        <a class="cert-thumb" href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Switching, Routing, and Wireless Essentials">
+          <img src="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" alt="Diploma Cisco Switching, Routing, and Wireless Essentials" loading="lazy">
+        </a>
+        <h3>Switching, Routing &amp; Wireless Essentials</h3>
+        <p class="meta">Cisco Networking Academy</p>
+        <p class="cert-link"><a href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
+      </article>
+
+      <article class="cert-card">
+        <a class="cert-thumb" href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma CCNAv7 Switching and Routing">
+          <img src="certificados/ccnav7_switching,_routing.png" alt="Diploma CCNAv7 Switching and Routing" loading="lazy">
+        </a>
+        <h3>CCNAv7: Switching &amp; Routing</h3>
+        <p class="meta">Cisco Networking Academy</p>
+        <p class="cert-link"><a href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
+      </article>
+
+      <article class="cert-card f">
+        <a class="cert-thumb" href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Cableado estructurado">
+          <img src="certificados/tec_cab_estructurado.png" alt="Diploma Cableado estructurado de Capacítate para el empleo" loading="lazy">
+        </a>
+        <h3>Cableado estructurado</h3>
+        <p class="meta">Capacítate para el empleo</p>
+        <p class="cert-link"><a href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
+      </article>
+
+      <article class="cert-card a">
+        <a class="cert-thumb" href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Redes IP">
+          <img src="certificados/tec_red_ip.png" alt="Diploma Redes IP de Capacítate para el empleo" loading="lazy">
+        </a>
+        <h3>Redes IP</h3>
+        <p class="meta">Capacítate para el empleo</p>
+        <p class="cert-link"><a href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
+      </article>
+    </div>
   </div>
 </section>
 
