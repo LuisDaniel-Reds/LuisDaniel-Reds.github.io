@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('show-all')},3000);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portafolio | Infraestructura de red y cableado estructurado</title>
-<meta name="description" content="Ingeniero en Telecomunicaciones y Electrónica. Cableado estructurado, fibra óptica y certificación de enlaces, en camino hacia redes y ciberseguridad.">
+<title>Portafolio | Luis Daniel Lira Anzures</title>
+<meta name="description" content="Soy Luis Daniel Lira Anzures. Ingeniero en Telecomunicaciones y Electrónica: cableado estructurado, fibra óptica y certificación de enlaces, en camino hacia redes y ciberseguridad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,11 +29,14 @@ nav strong{font:600 1.25rem var(--head);margin-right:auto}
 nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
 nav a:hover,nav a.active{color:var(--jacket)}
 h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
-h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;letter-spacing:-.01em;max-width:16ch}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;letter-spacing:-.01em;max-width:14ch}
 h2{position:relative;padding-bottom:1rem;font-size:2rem;font-weight:600;margin-bottom:1.25rem}
 h3{font-size:1.4rem;font-weight:600}
 section{padding:3.5rem 0;border-top:1px solid var(--line)}
 .hero{padding:4rem 0 3rem;border-top:0}
+.hero-top{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.hero-photo{width:14rem;aspect-ratio:4/5;border-radius:6px;overflow:hidden;border:2px solid var(--line);background:var(--panel);flex-shrink:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .lead{font-size:1.2rem;max-width:40rem;color:var(--muted);margin:1.25rem 0 1.75rem}
 .cta{display:flex;gap:.75rem;flex-wrap:wrap}
 .btn{display:inline-block;padding:.7rem 1.25rem;border-radius:3px;font-weight:600;text-decoration:none;border:2px solid var(--jacket)}
@@ -61,7 +64,12 @@ section{padding:3.5rem 0;border-top:1px solid var(--line)}
 .port.live::before{content:"";position:absolute;top:6%;right:8%;width:.45rem;height:.45rem;border-radius:50%;background:#3DDC84;animation:blink 1.6s steps(2,jump-none) 6}
 @keyframes blink{50%{opacity:.25}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
-@media(max-width:720px){.grid2{grid-template-columns:1fr}.ports{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:720px){
+  .hero-top{grid-template-columns:1fr;gap:1.5rem}
+  .hero-photo{width:11rem}
+  .grid2{grid-template-columns:1fr}
+  .ports{grid-template-columns:repeat(6,1fr)}
+}
 .row{border-left:4px solid var(--jacket);padding:.1rem 0 .1rem 1.1rem;margin-bottom:1.75rem}
 .row.f{border-left-color:var(--fiber)}
 .row.a{border-left-color:var(--aqua)}
@@ -150,12 +158,20 @@ html.locked{overflow:hidden}
 <main>
 <section class="hero">
   <div class="wrap">
-    <h1>Infraestructura de red, desde la capa física</h1>
-    <p class="lead">Ingeniero en Telecomunicaciones y Electrónica. Instalo y certifico cableado estructurado y fibra óptica en plantas industriales, y estoy construyendo mi camino hacia redes y ciberseguridad.</p>
-    <div class="cta">
-      <a class="btn primary" href="#experiencia">Ver mi experiencia</a>
-      <a class="btn ghost" href="#contacto">Contactarme</a>
+    <div class="hero-top">
+      <div>
+        <h1>Soy Luis Daniel Lira Anzures</h1>
+        <p class="lead">Ingeniero en Telecomunicaciones y Electrónica. Instalo y certifico cableado estructurado y fibra óptica en plantas industriales, y estoy construyendo mi camino hacia redes y ciberseguridad.</p>
+        <div class="cta">
+          <a class="btn primary" href="#experiencia">Ver mi experiencia</a>
+          <a class="btn ghost" href="#contacto">Contactarme</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="img/foto-perfil.png" alt="Fotografía de Luis Daniel Lira Anzures">
+      </div>
     </div>
+
     <div class="panel" aria-hidden="true">
       <p>Cada red empieza en un puerto bien instalado.</p>
       <div class="ports">
