@@ -2,7 +2,16 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('show-all')},3000);</script>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  try{
+    var savedTheme=localStorage.getItem('portfolio-theme');
+    if(savedTheme==='light')document.documentElement.setAttribute('data-theme','light');
+  }catch(e){}
+  setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('show-all')},3000);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portafolio | Luis Daniel Lira Anzures</title>
 <meta name="description" content="Soy Luis Daniel Lira Anzures. Ingeniero en Telecomunicaciones y Electrónica: cableado estructurado, fibra óptica y certificación de enlaces, en camino hacia redes y ciberseguridad.">
@@ -14,20 +23,59 @@
   color-scheme:dark;
   --bg:#050607; --panel:#12171C; --ink:#EAF0F4; --muted:#A3B1BC;
   --jacket:#5B9BFF; --btn:#2F6FE0; --fiber:#F2B705; --aqua:#2CC4C4; --line:#242D35;
+  --nav-bg:rgba(5,6,7,.92);
+  --port-bg:#000; --port-well:#1E2830; --port-pin:#D8B04A;
   --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --body:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F4F7FA; --panel:#FFFFFF; --ink:#0F172A; --muted:#475569;
+  --jacket:#1D5FD6; --btn:#1D5FD6; --fiber:#C98A00; --aqua:#0E8F8F; --line:#CBD5E1;
+  --nav-bg:rgba(244,247,250,.94);
+  --port-bg:#1E293B; --port-well:#0F172A; --port-pin:#FACC15;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem;scrollbar-gutter:stable}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);transition:background-color .25s ease,color .25s ease}
 a{color:var(--jacket)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--fiber);outline-offset:3px}
 .wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
-nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
-nav .wrap{position:relative;display:flex;gap:1.25rem;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem;align-items:baseline}
+
+nav{border-bottom:1px solid var(--line);background:var(--nav-bg);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5;transition:background-color .25s ease,border-color .25s ease}
+nav .wrap{position:relative;display:flex;gap:1rem 1.15rem;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem;align-items:center}
 nav strong{font:600 1.25rem var(--head);margin-right:auto}
-nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;display:inline-flex;align-items:center;gap:.35rem}
 nav a:hover,nav a.active{color:var(--jacket)}
+
+/* puerto ethernet pequeño a lado de cada enlace del menú con LED verde parpadeando */
+.mini-port{
+  width:.95em;height:1.05em;background:var(--port-bg);border-radius:2px;
+  border-bottom:2px solid var(--jacket);position:relative;flex-shrink:0;display:inline-block
+}
+.mini-port::after{
+  content:"";position:absolute;inset:22% 15% 28%;border-radius:1px;
+  background-color:var(--port-well);
+  background-image:linear-gradient(90deg,var(--port-pin) 52%,transparent 52%);
+  background-size:18% 55%;background-position:0 0;background-repeat:repeat-x
+}
+.mini-port::before{
+  content:"";position:absolute;top:5%;right:7%;width:.24em;height:.24em;
+  border-radius:50%;background:#3DDC84;box-shadow:0 0 5px #3DDC84;
+  animation:ledBlink 1.3s steps(2,jump-none) infinite
+}
+@keyframes ledBlink{
+  0%,100%{opacity:1;box-shadow:0 0 6px #3DDC84}
+  50%{opacity:.2;box-shadow:none}
+}
+
+.theme-btn{
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:3px;padding:.35rem .7rem;font:600 .82rem var(--body);
+  cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease
+}
+.theme-btn:hover{border-color:var(--jacket);color:var(--jacket)}
+
 h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
 h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;letter-spacing:-.01em;max-width:14ch}
 h2{position:relative;padding-bottom:1rem;font-size:2rem;font-weight:600;margin-bottom:1.25rem}
@@ -37,38 +85,21 @@ section{padding:3.5rem 0;border-top:1px solid var(--line)}
 .hero-top{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
 .hero-photo{width:14rem;aspect-ratio:4/5;border-radius:6px;overflow:hidden;border:2px solid var(--line);background:var(--panel);flex-shrink:0}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-.lead{font-size:1.2rem;max-width:40rem;color:var(--muted);margin:1.25rem 0 1.75rem}
-.cta{display:flex;gap:.75rem;flex-wrap:wrap}
+.lead{font-size:1.2rem;max-width:40rem;color:var(--muted);margin:1.25rem 0 0}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
 .btn{display:inline-block;padding:.7rem 1.25rem;border-radius:3px;font-weight:600;text-decoration:none;border:2px solid var(--jacket)}
 .btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
 .btn.ghost{color:var(--jacket)}
 .btn.icon{width:3.1rem;height:3.1rem;padding:0;display:inline-flex;align-items:center;justify-content:center;font:700 1.3rem/1 Arial,Helvetica,sans-serif;letter-spacing:-.04em}
 .btn.icon svg{width:1.5rem;height:1.5rem}
-.cta{align-items:center}
 .btn:hover{background:#fff;border-color:#fff;color:#000}
-/* patch panel: elemento memorable */
-.panel{margin-top:2.75rem;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.9rem 1rem 1rem;max-width:44rem}
-.panel p{margin:0 0 .6rem;font-size:.9rem;color:var(--muted)}
-.ports{display:grid;grid-template-columns:repeat(12,1fr);gap:.4rem}
-.port{aspect-ratio:1/1.1;background:#000;border-radius:2px;border-bottom:5px solid var(--jacket);position:relative}
-.port::after{content:"";position:absolute;inset:20% 14% 30%;border-radius:1px;
-  background-color:#1E2830;
-  background-image:
-    linear-gradient(#000,#000),
-    linear-gradient(90deg,#D8B04A 52%,transparent 52%);
-  background-size:30% 22%,12.5% 58%;
-  background-position:50% 100%,0 0;
-  background-repeat:no-repeat,repeat-x}
-.port.f{border-bottom-color:var(--fiber)}
-.port.a{border-bottom-color:var(--aqua)}
-.port.live::before{content:"";position:absolute;top:6%;right:8%;width:.45rem;height:.45rem;border-radius:50%;background:#3DDC84;animation:blink 1.6s steps(2,jump-none) 6}
+
 @keyframes blink{50%{opacity:.25}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
 @media(max-width:720px){
   .hero-top{grid-template-columns:1fr;gap:1.5rem}
   .hero-photo{width:11rem}
   .grid2{grid-template-columns:1fr}
-  .ports{grid-template-columns:repeat(6,1fr)}
 }
 .row{border-left:4px solid var(--jacket);padding:.1rem 0 .1rem 1.1rem;margin-bottom:1.75rem}
 .row.f{border-left-color:var(--fiber)}
@@ -80,32 +111,60 @@ dt{font-weight:600}
 dd{margin:0}
 @media(max-width:620px){dl{grid-template-columns:1fr}dt{margin-top:.6rem}}
 .tag{display:inline-block;font-size:.85rem;font-weight:600;padding:.1rem .6rem;border:1px solid var(--muted);border-radius:99px;color:var(--muted);margin-left:.5rem;vertical-align:middle}
-.note{background:#FFF6D6;border:1px dashed #B58A00;padding:.7rem 1rem;border-radius:3px;font-size:.95rem}
 
-/* tarjetas visuales de diplomas con marco de ventana */
-.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr));gap:1.25rem;margin-top:2rem}
-.cert-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--jacket);border-radius:4px;padding:.9rem;display:flex;flex-direction:column;gap:.6rem}
+.edu-list{list-style:disc;padding-left:1.25rem;margin:.5rem 0 2rem;display:flex;flex-direction:column;gap:.5rem}
+.certs-heading{margin-top:.5rem;margin-bottom:.85rem}
+
+/* carrusel deslizable de izquierda a derecha con ventana y tamaño reducido */
+.certs-viewport{overflow:hidden;margin-top:1rem;padding:.35rem 0 .75rem}
+.certs-track{
+  display:flex;gap:1rem;width:max-content;
+  animation:slideLeftToRight 34s linear infinite
+}
+.certs-track:hover,.certs-track:focus-within{animation-play-state:paused}
+@keyframes slideLeftToRight{
+  0%{transform:translateX(-50%)}
+  100%{transform:translateX(0%)}
+}
+
+.cert-card{
+  width:14rem;flex-shrink:0;
+  background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--jacket);
+  border-radius:4px;padding:.65rem;display:flex;flex-direction:column;gap:.45rem
+}
 .cert-card.f{border-left-color:var(--fiber)}
 .cert-card.a{border-left-color:var(--aqua)}
 
-.cert-window{display:block;border-radius:10px;overflow:hidden;border:2px solid #2b266e;background:#09062e;box-shadow:0 8px 20px rgba(0,0,0,.45)}
-.cert-win-bar{background:#dce0e6;padding:.38rem .6rem;display:flex;align-items:center;gap:.36rem}
-.cert-dot{width:.58rem;height:.58rem;border-radius:50%;display:inline-block}
+.cert-window{
+  display:block;border-radius:8px;overflow:hidden;
+  border:2px solid #2b266e;background:#09062e;box-shadow:0 6px 14px rgba(0,0,0,.35)
+}
+.cert-win-bar{background:#dce0e6;padding:.28rem .48rem;display:flex;align-items:center;gap:.28rem}
+.cert-dot{width:.45rem;height:.45rem;border-radius:50%;display:inline-block}
 .cert-dot.red{background:#ff5f56}
 .cert-dot.yellow{background:#ffbd2e}
 .cert-dot.green{background:#27c93f}
-.cert-win-body{padding:.55rem;background:radial-gradient(circle at 85% 15%,#1d1568,#09062e 75%);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.cert-win-body img{width:100%;height:100%;object-fit:contain;border-radius:3px;display:block;transition:transform .25s ease}
+.cert-win-body{
+  padding:.35rem;background:radial-gradient(circle at 85% 15%,#1d1568,#09062e 75%);
+  aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden
+}
+.cert-win-body img{width:100%;height:100%;object-fit:contain;border-radius:2px;display:block;transition:transform .25s ease}
 .cert-window:hover .cert-win-body img{transform:scale(1.03)}
 
-.cert-card h3{font-size:1.15rem}
-.cert-card .meta{margin:0;font-size:.88rem}
-.cert-links{margin-top:auto;display:flex;flex-direction:column;gap:.25rem;font-size:.92rem;font-weight:500}
+.cert-card h3{font-size:1rem}
+.cert-card .meta{margin:0;font-size:.8rem}
+.cert-links{margin-top:auto;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;font-weight:500}
 .cert-links p{margin:0}
 
 footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.port.live::before{animation:none}.cert-win-body img{transition:none}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mini-port::before{animation:none}
+  .certs-track{animation:none;flex-wrap:wrap;width:auto}
+  .cert-card{width:14rem}
+  .cert-win-body img{transition:none}
+}
 
 /* menú: barra que se desliza */
 .navline{position:absolute;left:0;top:0;height:2px;width:0;background:var(--jacket);opacity:0;pointer-events:none;transition:transform .35s ease,width .35s ease,opacity .2s}
@@ -178,12 +237,13 @@ section[data-fx="contacto"].arrived h2::before{background:#3DDC84;box-shadow:0 0
 <nav aria-label="Principal">
   <div class="wrap">
     <strong>Luis Daniel Lira Anzures</strong>
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#experiencia">Experiencia</a>
-    <a href="#habilidades">Habilidades</a>
-    <a href="#laboratorios">Laboratorios</a>
-    <a href="#formacion">Formación</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#sobre-mi">Sobre mí <span class="mini-port" aria-hidden="true"></span></a>
+    <a href="#experiencia">Experiencia <span class="mini-port" aria-hidden="true"></span></a>
+    <a href="#habilidades">Habilidades <span class="mini-port" aria-hidden="true"></span></a>
+    <a href="#laboratorios">Laboratorios <span class="mini-port" aria-hidden="true"></span></a>
+    <a href="#formacion">Formación <span class="mini-port" aria-hidden="true"></span></a>
+    <a href="#contacto">Contacto <span class="mini-port" aria-hidden="true"></span></a>
+    <button type="button" id="themeToggle" class="theme-btn" aria-pressed="false" aria-label="Cambiar a modo claro">Modo claro</button>
   </div>
 </nav>
 
@@ -194,22 +254,9 @@ section[data-fx="contacto"].arrived h2::before{background:#3DDC84;box-shadow:0 0
       <div>
         <h1>Soy Luis Daniel Lira Anzures</h1>
         <p class="lead">Ingeniero en Telecomunicaciones y Electrónica. Instalo y certifico cableado estructurado y fibra óptica en plantas industriales, y estoy construyendo mi camino hacia redes y ciberseguridad.</p>
-        <div class="cta">
-          <a class="btn primary" href="#experiencia">Ver mi experiencia</a>
-          <a class="btn ghost" href="#contacto">Contactarme</a>
-        </div>
       </div>
       <div class="hero-photo">
         <img src="img/foto-perfil.png" alt="Fotografía de Luis Daniel Lira Anzures">
-      </div>
-    </div>
-
-    <div class="panel" aria-hidden="true">
-      <p>Cada red empieza en un puerto bien instalado.</p>
-      <div class="ports">
-        <span class="port"></span><span class="port live"></span><span class="port"></span><span class="port"></span>
-        <span class="port f"></span><span class="port f live"></span><span class="port"></span><span class="port"></span>
-        <span class="port a"></span><span class="port"></span><span class="port live"></span><span class="port"></span>
       </div>
     </div>
   </div>
@@ -303,107 +350,203 @@ section[data-fx="contacto"].arrived h2::before{background:#3DDC84;box-shadow:0 0
 
 <section id="formacion">
   <div class="wrap">
-    <h2>Formación y certificaciones</h2>
-    <dl>
-      <dt>Licenciatura</dt><dd>Ingeniería en Telecomunicaciones y Electrónica, UNITEC (egresado)</dd>
-      <dt>Maestría</dt><dd>En curso, ingreso en enero de 2027</dd>
-      <dt>Cisco</dt><dd>Cursos y certificaciones de redes (Introduction to Networks, SRWE, CCNAv7)</dd>
-      <dt>Capacítate para el empleo</dt><dd>Diplomas técnicos en infraestructura y redes IP</dd>
-    </dl>
+    <h2>Formación</h2>
+    <ul class="edu-list">
+      <li>Maestría en Dirección de Proyectos (En curso) | Universidad Tecnológica de México | Enero 2026 – Actualidad</li>
+      <li>Ingeniería en Telecomunicaciones y Electrónica | Universidad Tecnológica de México | Sep. 2018 – Dic 2024</li>
+    </ul>
 
-    <div class="certs-grid">
-      <article class="cert-card">
-        <a class="cert-window" href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Introduction to Networks">
-          <div class="cert-win-bar" aria-hidden="true">
-            <span class="cert-dot red"></span>
-            <span class="cert-dot yellow"></span>
-            <span class="cert-dot green"></span>
-          </div>
-          <div class="cert-win-body">
-            <img src="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" alt="Diploma Cisco Introduction to Networks" loading="lazy">
-          </div>
-        </a>
-        <h3>Introduction to Networks</h3>
-        <p class="meta">Cisco Networking Academy</p>
-        <div class="cert-links">
-          <p><a href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
-        </div>
-      </article>
+    <h3 class="certs-heading">Certificaciones</h3>
 
-      <article class="cert-card">
-        <a class="cert-window" href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Switching, Routing, and Wireless Essentials">
-          <div class="cert-win-bar" aria-hidden="true">
-            <span class="cert-dot red"></span>
-            <span class="cert-dot yellow"></span>
-            <span class="cert-dot green"></span>
+    <div class="certs-viewport">
+      <div class="certs-track">
+        <article class="cert-card">
+          <a class="cert-window" href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Introduction to Networks">
+            <div class="cert-win-bar" aria-hidden="true">
+              <span class="cert-dot red"></span>
+              <span class="cert-dot yellow"></span>
+              <span class="cert-dot green"></span>
+            </div>
+            <div class="cert-win-body">
+              <img src="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" alt="Diploma Cisco Introduction to Networks" loading="lazy">
+            </div>
+          </a>
+          <h3>Introduction to Networks</h3>
+          <p class="meta">Cisco Networking Academy</p>
+          <div class="cert-links">
+            <p><a href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
           </div>
-          <div class="cert-win-body">
-            <img src="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" alt="Diploma Cisco Switching, Routing, and Wireless Essentials" loading="lazy">
-          </div>
-        </a>
-        <h3>Switching, Routing &amp; Wireless Essentials</h3>
-        <p class="meta">Cisco Networking Academy</p>
-        <div class="cert-links">
-          <p><a href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
-          <p><a href="https://www.credly.com/badges/8086e7c8-c540-4228-a7ab-368c8237fae1" target="_blank" rel="noopener noreferrer">Abrir insignia</a></p>
-        </div>
-      </article>
+        </article>
 
-      <article class="cert-card">
-        <a class="cert-window" href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma CCNAv7 Switching and Routing">
-          <div class="cert-win-bar" aria-hidden="true">
-            <span class="cert-dot red"></span>
-            <span class="cert-dot yellow"></span>
-            <span class="cert-dot green"></span>
+        <article class="cert-card">
+          <a class="cert-window" href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Switching, Routing, and Wireless Essentials">
+            <div class="cert-win-bar" aria-hidden="true">
+              <span class="cert-dot red"></span>
+              <span class="cert-dot yellow"></span>
+              <span class="cert-dot green"></span>
+            </div>
+            <div class="cert-win-body">
+              <img src="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" alt="Diploma Cisco Switching, Routing, and Wireless Essentials" loading="lazy">
+            </div>
+          </a>
+          <h3>Switching, Routing &amp; Wireless Essentials</h3>
+          <p class="meta">Cisco Networking Academy</p>
+          <div class="cert-links">
+            <p><a href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
+            <p><a href="https://www.credly.com/badges/8086e7c8-c540-4228-a7ab-368c8237fae1" target="_blank" rel="noopener noreferrer">Abrir insignia</a></p>
           </div>
-          <div class="cert-win-body">
-            <img src="certificados/ccnav7_switching,_routing.png" alt="Diploma CCNAv7 Switching and Routing" loading="lazy">
-          </div>
-        </a>
-        <h3>CCNAv7: Switching &amp; Routing</h3>
-        <p class="meta">Cisco Networking Academy</p>
-        <div class="cert-links">
-          <p><a href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
-        </div>
-      </article>
+        </article>
 
-      <article class="cert-card f">
-        <a class="cert-window" href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Técnico instalador de cableado estructurado">
-          <div class="cert-win-bar" aria-hidden="true">
-            <span class="cert-dot red"></span>
-            <span class="cert-dot yellow"></span>
-            <span class="cert-dot green"></span>
+        <article class="cert-card">
+          <a class="cert-window" href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma CCNAv7 Switching and Routing">
+            <div class="cert-win-bar" aria-hidden="true">
+              <span class="cert-dot red"></span>
+              <span class="cert-dot yellow"></span>
+              <span class="cert-dot green"></span>
+            </div>
+            <div class="cert-win-body">
+              <img src="certificados/ccnav7_switching,_routing.png" alt="Diploma CCNAv7 Switching and Routing" loading="lazy">
+            </div>
+          </a>
+          <h3>CCNAv7: Switching &amp; Routing</h3>
+          <p class="meta">Cisco Networking Academy</p>
+          <div class="cert-links">
+            <p><a href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
           </div>
-          <div class="cert-win-body">
-            <img src="certificados/tec_cab_estructurado.png" alt="Diploma Técnico instalador de cableado estructurado de Capacítate para el empleo" loading="lazy">
-          </div>
-        </a>
-        <h3>Técnico instalador de cableado estructurado</h3>
-        <p class="meta">Capacítate para el empleo</p>
-        <div class="cert-links">
-          <p><a href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
-          <p><a href="https://capacitateparaelempleo.org/verifica/8de9d485-8674-4663-85f4-b1366288f050/a042dce6-eb8e-4242-94b6-f95f59b4ac73" target="_blank" rel="noopener noreferrer">Abrir enlace</a></p>
-        </div>
-      </article>
+        </article>
 
-      <article class="cert-card a">
-        <a class="cert-window" href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Técnico en redes IP">
-          <div class="cert-win-bar" aria-hidden="true">
-            <span class="cert-dot red"></span>
-            <span class="cert-dot yellow"></span>
-            <span class="cert-dot green"></span>
+        <article class="cert-card f">
+          <a class="cert-window" href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Técnico instalador de cableado estructurado">
+            <div class="cert-win-bar" aria-hidden="true">
+              <span class="cert-dot red"></span>
+              <span class="cert-dot yellow"></span>
+              <span class="cert-dot green"></span>
+            </div>
+            <div class="cert-win-body">
+              <img src="certificados/tec_cab_estructurado.png" alt="Diploma Técnico instalador de cableado estructurado de Capacítate para el empleo" loading="lazy">
+            </div>
+          </a>
+          <h3>Técnico instalador de cableado estructurado</h3>
+          <p class="meta">Capacítate para el empleo</p>
+          <div class="cert-links">
+            <p><a href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
+            <p><a href="https://capacitateparaelempleo.org/verifica/8de9d485-8674-4663-85f4-b1366288f050/a042dce6-eb8e-4242-94b6-f95f59b4ac73" target="_blank" rel="noopener noreferrer">Abrir enlace</a></p>
           </div>
-          <div class="cert-win-body">
-            <img src="certificados/tec_red_ip.png" alt="Diploma Técnico en redes IP de Capacítate para el empleo" loading="lazy">
+        </article>
+
+        <article class="cert-card a">
+          <a class="cert-window" href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Técnico en redes IP">
+            <div class="cert-win-bar" aria-hidden="true">
+              <span class="cert-dot red"></span>
+              <span class="cert-dot yellow"></span>
+              <span class="cert-dot green"></span>
+            </div>
+            <div class="cert-win-body">
+              <img src="certificados/tec_red_ip.png" alt="Diploma Técnico en redes IP de Capacítate para el empleo" loading="lazy">
+            </div>
+          </a>
+          <h3>Técnico en redes IP</h3>
+          <p class="meta">Capacítate para el empleo</p>
+          <div class="cert-links">
+            <p><a href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
+            <p><a href="https://capacitateparaelempleo.org/verifica/8de9d485-8674-4663-85f4-b1366288f050/2ee005d3-ea6f-4560-a530-2ecd2ade66a2" target="_blank" rel="noopener noreferrer">Abrir enlace</a></p>
           </div>
-        </a>
-        <h3>Técnico en redes IP</h3>
-        <p class="meta">Capacítate para el empleo</p>
-        <div class="cert-links">
-          <p><a href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
-          <p><a href="https://capacitateparaelempleo.org/verifica/8de9d485-8674-4663-85f4-b1366288f050/2ee005d3-ea6f-4560-a530-2ecd2ade66a2" target="_blank" rel="noopener noreferrer">Abrir enlace</a></p>
-        </div>
-      </article>
+        </article>
+
+        <!-- Copia para desplazamiento continuo de izquierda a derecha -->
+        <article class="cert-card" aria-hidden="true">
+          <a class="cert-window" href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer" tabindex="-1">
+            <div class="cert-win-bar">
+              <span class="cert-dot red"></span>
+              <span class="cert-dot yellow"></span>
+              <span class="cert-dot green"></span>
+            </div>
+            <div class="cert-win-body">
+              <img src="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" alt="" loading="lazy">
+            </div>
+          </a>
+          <h3>Introduction to Networks</h3>
+          <p class="meta">Cisco Networking Academy</p>
+          <div class="cert-links">
+            <p><a href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer" tabindex="-1">Abrir diploma</a></p>
+          </div>
+        </article>
+
+        <article class="cert-card" aria-hidden="true">
+          <a class="cert-window" href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer" tabindex="-1">
+            <div class="cert-win-bar">
+              <span class="cert-dot red"></span>
+              <span class="cert-dot yellow"></span>
+              <span class="cert-dot green"></span>
+            </div>
+            <div class="cert-win-body">
+              <img src="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" alt="" loading="lazy">
+            </div>
+          </a>
+          <h3>Switching, Routing &amp; Wireless Essentials</h3>
+          <p class="meta">Cisco Networking Academy</p>
+          <div class="cert-links">
+            <p><a href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer" tabindex="-1">Abrir diploma</a></p>
+            <p><a href="https://www.credly.com/badges/8086e7c8-c540-4228-a7ab-368c8237fae1" target="_blank" rel="noopener noreferrer" tabindex="-1">Abrir insignia</a></p>
+          </div>
+        </article>
+
+        <article class="cert-card" aria-hidden="true">
+          <a class="cert-window" href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer" tabindex="-1">
+            <div class="cert-win-bar">
+              <span class="cert-dot red"></span>
+              <span class="cert-dot yellow"></span>
+              <span class="cert-dot green"></span>
+            </div>
+            <div class="cert-win-body">
+              <img src="certificados/ccnav7_switching,_routing.png" alt="" loading="lazy">
+            </div>
+          </a>
+          <h3>CCNAv7: Switching &amp; Routing</h3>
+          <p class="meta">Cisco Networking Academy</p>
+          <div class="cert-links">
+            <p><a href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer" tabindex="-1">Abrir diploma</a></p>
+          </div>
+        </article>
+
+        <article class="cert-card f" aria-hidden="true">
+          <a class="cert-window" href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer" tabindex="-1">
+            <div class="cert-win-bar">
+              <span class="cert-dot red"></span>
+              <span class="cert-dot yellow"></span>
+              <span class="cert-dot green"></span>
+            </div>
+            <div class="cert-win-body">
+              <img src="certificados/tec_cab_estructurado.png" alt="" loading="lazy">
+            </div>
+          </a>
+          <h3>Técnico instalador de cableado estructurado</h3>
+          <p class="meta">Capacítate para el empleo</p>
+          <div class="cert-links">
+            <p><a href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer" tabindex="-1">Abrir diploma</a></p>
+            <p><a href="https://capacitateparaelempleo.org/verifica/8de9d485-8674-4663-85f4-b1366288f050/a042dce6-eb8e-4242-94b6-f95f59b4ac73" target="_blank" rel="noopener noreferrer" tabindex="-1">Abrir enlace</a></p>
+          </div>
+        </article>
+
+        <article class="cert-card a" aria-hidden="true">
+          <a class="cert-window" href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer" tabindex="-1">
+            <div class="cert-win-bar">
+              <span class="cert-dot red"></span>
+              <span class="cert-dot yellow"></span>
+              <span class="cert-dot green"></span>
+            </div>
+            <div class="cert-win-body">
+              <img src="certificados/tec_red_ip.png" alt="" loading="lazy">
+            </div>
+          </a>
+          <h3>Técnico en redes IP</h3>
+          <p class="meta">Capacítate para el empleo</p>
+          <div class="cert-links">
+            <p><a href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer" tabindex="-1">Abrir diploma</a></p>
+            <p><a href="https://capacitateparaelempleo.org/verifica/8de9d485-8674-4663-85f4-b1366288f050/2ee005d3-ea6f-4560-a530-2ecd2ade66a2" target="_blank" rel="noopener noreferrer" tabindex="-1">Abrir enlace</a></p>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -420,10 +563,6 @@ section[data-fx="contacto"].arrived h2::before{background:#3DDC84;box-shadow:0 0
       <a class="btn ghost icon" href="https://github.com/LuisDaniel-Reds" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
-      <a class="btn ghost icon" href="https://www.facebook.com/dany.liraanzures" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">f</a>
-      <a class="btn ghost icon" href="https://wa.me/525664086214?text=Hola%20Luis%20Daniel%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path d="M8.5 7.5c.3 2.9 3.6 6.2 6.5 6.5l1.6-1.6-2.2-1.1-1 1c-1-.4-2.1-1.5-2.5-2.5l1-1-1.1-2.2z" fill="currentColor" stroke="none"/></svg>
-      </a>
       <a class="btn ghost icon" href="CV.LuisDaniel.pdf" target="_blank" rel="noopener noreferrer" aria-label="Currículum (CV)" title="CV">CV</a>
     </div>
   </div>
@@ -439,6 +578,30 @@ section[data-fx="contacto"].arrived h2::before{background:#3DDC84;box-shadow:0 0
   window.__ok=true;
   var d=document,root=d.documentElement;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Boton tema claro / oscuro */
+  var themeBtn=d.getElementById('themeToggle');
+  function syncThemeBtn(){
+    if(!themeBtn)return;
+    var isLight=root.getAttribute('data-theme')==='light';
+    themeBtn.textContent=isLight?'Modo oscuro':'Modo claro';
+    themeBtn.setAttribute('aria-pressed',isLight?'true':'false');
+    themeBtn.setAttribute('aria-label',isLight?'Cambiar a modo oscuro':'Cambiar a modo claro');
+  }
+  syncThemeBtn();
+  if(themeBtn){
+    themeBtn.addEventListener('click',function(){
+      var nextLight=root.getAttribute('data-theme')!=='light';
+      if(nextLight){
+        root.setAttribute('data-theme','light');
+      }else{
+        root.removeAttribute('data-theme');
+      }
+      try{localStorage.setItem('portfolio-theme',nextLight?'light':'dark');}catch(e){}
+      syncThemeBtn();
+      place();
+    });
+  }
 
   /* Configuracion de transicion por seccion */
   var fxMap={
@@ -481,4 +644,111 @@ section[data-fx="contacto"].arrived h2::before{background:#3DDC84;box-shadow:0 0
       var ws=d.createElement('span');ws.className='w';
       w.split('').forEach(function(c){var s=d.createElement('span');s.textContent=c;s.style.setProperty('--i',n++);ws.appendChild(s);});
       t.appendChild(ws);
-      if(wi<words.length-1)t.appendChild(d.createTextNode(' '
+      if(wi<words.length-1)t.appendChild(d.createTextNode(' '));
+    });
+    root.classList.add('locked');
+    var done=false;
+    function close(){
+      if(done)return;done=true;
+      sp.classList.add('out');root.classList.remove('locked');
+      setTimeout(function(){sp.remove();},800);
+      setTimeout(startReveals,350);
+    }
+    setTimeout(close,4300);
+    sp.addEventListener('click',close);
+    d.addEventListener('keydown',close,{once:true});
+  }
+
+  /* 3. Menú que se ilumina + transición distinta por enlace */
+  var nav=d.querySelector('nav');
+  var navWrap=nav.querySelector('.wrap');
+  var links=[].slice.call(navWrap.querySelectorAll('a'));
+  var bar=d.createElement('span');bar.className='navline';navWrap.appendChild(bar);
+  var cur=null,manualScroll=false;
+
+  function place(){
+    if(!cur){bar.style.opacity=0;return;}
+    bar.style.opacity=1;bar.style.width=cur.offsetWidth+'px';
+    bar.style.transform='translate('+cur.offsetLeft+'px,'+(cur.offsetTop+cur.offsetHeight+2)+'px)';
+  }
+  function setActive(id){
+    cur=null;
+    links.forEach(function(a){
+      var on=id&&a.getAttribute('href')==='#'+id;
+      a.classList.toggle('active',!!on);
+      if(on){cur=a;a.setAttribute('aria-current','true');}else a.removeAttribute('aria-current');
+    });
+    place();
+  }
+
+  function easeByType(type,t){
+    if(type==='easeOut') return 1-Math.pow(1-t,3);
+    if(type==='snappy')  return t<0.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+    if(type==='gentle') return 0.5-0.5*Math.cos(Math.PI*t);
+    return t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  }
+
+  function smoothScrollTo(targetSec,id){
+    var cfg=fxMap[id]||{duration:700,curve:'easeInOut',ledMs:850};
+    var navH=nav?nav.offsetHeight:0;
+    var startY=window.scrollY;
+    var targetY=targetSec.getBoundingClientRect().top+startY-navH-8;
+    var maxY=d.documentElement.scrollHeight-window.innerHeight;
+    if(targetY>maxY)targetY=maxY;
+    if(targetY<0)targetY=0;
+
+    if(reduce){
+      window.scrollTo(0,targetY);
+      return;
+    }
+
+    var diff=targetY-startY;
+    var startTime=null;
+    manualScroll=true;
+    setActive(id);
+
+    function step(now){
+      if(!startTime)startTime=now;
+      var progress=Math.min((now-startTime)/cfg.duration,1);
+      window.scrollTo(0,startY+diff*easeByType(cfg.curve,progress));
+      if(progress<1){
+        requestAnimationFrame(step);
+      }else{
+        manualScroll=false;
+        history.replaceState(null,'','#'+id);
+        d.querySelectorAll('main section.arrived').forEach(function(s){s.classList.remove('arrived');});
+        targetSec.classList.add('arrived');
+        setTimeout(function(){targetSec.classList.remove('arrived');},cfg.ledMs);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  links.forEach(function(a){
+    a.addEventListener('click',function(e){
+      var href=a.getAttribute('href');
+      if(!href||href.charAt(0)!=='#')return;
+      var id=href.slice(1);
+      var targetSec=d.getElementById(id);
+      if(!targetSec)return;
+      e.preventDefault();
+      smoothScrollTo(targetSec,id);
+    });
+  });
+
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){
+      if(manualScroll)return;
+      es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id||'');});
+    },{rootMargin:'-40% 0px -55% 0px'});
+    d.querySelectorAll('main section').forEach(function(sec){so.observe(sec);});
+  }
+  window.addEventListener('scroll',function(){
+    if(manualScroll)return;
+    if(window.innerHeight+window.scrollY>=d.body.scrollHeight-4)setActive('contacto');
+  },{passive:true});
+  window.addEventListener('resize',place);
+})();
+</script>
+</body>
+</html>
