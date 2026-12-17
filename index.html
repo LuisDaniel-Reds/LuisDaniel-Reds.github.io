@@ -82,14 +82,22 @@ dd{margin:0}
 .tag{display:inline-block;font-size:.85rem;font-weight:600;padding:.1rem .6rem;border:1px solid var(--muted);border-radius:99px;color:var(--muted);margin-left:.5rem;vertical-align:middle}
 .note{background:#FFF6D6;border:1px dashed #B58A00;padding:.7rem 1rem;border-radius:3px;font-size:.95rem}
 
-/* tarjetas visuales de diplomas */
-.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.1rem;margin-top:2rem}
-.cert-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--jacket);border-radius:4px;padding:.85rem;display:flex;flex-direction:column;gap:.55rem}
+/* tarjetas visuales de diplomas con marco de ventana */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr));gap:1.25rem;margin-top:2rem}
+.cert-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--jacket);border-radius:4px;padding:.9rem;display:flex;flex-direction:column;gap:.6rem}
 .cert-card.f{border-left-color:var(--fiber)}
 .cert-card.a{border-left-color:var(--aqua)}
-.cert-thumb{display:block;border-radius:3px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/10}
-.cert-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
-.cert-thumb:hover img{transform:scale(1.03)}
+
+.cert-window{display:block;border-radius:10px;overflow:hidden;border:2px solid #2b266e;background:#09062e;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.cert-win-bar{background:#dce0e6;padding:.38rem .6rem;display:flex;align-items:center;gap:.36rem}
+.cert-dot{width:.58rem;height:.58rem;border-radius:50%;display:inline-block}
+.cert-dot.red{background:#ff5f56}
+.cert-dot.yellow{background:#ffbd2e}
+.cert-dot.green{background:#27c93f}
+.cert-win-body{padding:.55rem;background:radial-gradient(circle at 85% 15%,#1d1568,#09062e 75%);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cert-win-body img{width:100%;height:100%;object-fit:contain;border-radius:3px;display:block;transition:transform .25s ease}
+.cert-window:hover .cert-win-body img{transform:scale(1.03)}
+
 .cert-card h3{font-size:1.15rem}
 .cert-card .meta{margin:0;font-size:.88rem}
 .cert-links{margin-top:auto;display:flex;flex-direction:column;gap:.25rem;font-size:.92rem;font-weight:500}
@@ -97,7 +105,7 @@ dd{margin:0}
 
 footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.port.live::before{animation:none}.cert-thumb img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.port.live::before{animation:none}.cert-win-body img{transition:none}}
 
 /* menú: barra que se desliza */
 .navline{position:absolute;left:0;top:0;height:2px;width:0;background:var(--jacket);opacity:0;pointer-events:none;transition:transform .35s ease,width .35s ease,opacity .2s}
@@ -128,6 +136,30 @@ html.locked{overflow:hidden}
 @keyframes grow{to{transform:scaleX(1)}}
 @keyframes ledon{to{background:#3DDC84;box-shadow:0 0 10px #3DDC84}}
 @keyframes spFail{to{opacity:0;visibility:hidden}}
+
+/* transición distinta al llegar a cada sección */
+section.arrived h2::before{
+  transform:translateX(-50%) scale(1.45);
+  transition:transform .35s ease,box-shadow .35s ease,background .35s ease;
+}
+section[data-fx="sobre-mi"].arrived h2::after{box-shadow:0 0 14px var(--jacket)}
+section[data-fx="sobre-mi"].arrived h2::before{background:var(--jacket);box-shadow:0 0 14px var(--jacket)}
+
+section[data-fx="experiencia"].arrived h2::after{box-shadow:0 0 14px var(--fiber)}
+section[data-fx="experiencia"].arrived h2::before{background:var(--fiber);box-shadow:0 0 14px var(--fiber)}
+
+section[data-fx="habilidades"].arrived h2::after{box-shadow:0 0 14px var(--aqua)}
+section[data-fx="habilidades"].arrived h2::before{background:var(--aqua);box-shadow:0 0 14px var(--aqua)}
+
+section[data-fx="laboratorios"].arrived h2::after{box-shadow:0 0 10px var(--fiber),0 0 18px var(--aqua)}
+section[data-fx="laboratorios"].arrived h2::before{background:var(--aqua);box-shadow:0 0 10px var(--fiber),0 0 16px var(--aqua)}
+
+section[data-fx="formacion"].arrived h2::after{box-shadow:0 0 12px var(--jacket),0 0 18px var(--fiber)}
+section[data-fx="formacion"].arrived h2::before{background:var(--fiber);box-shadow:0 0 14px var(--fiber)}
+
+section[data-fx="contacto"].arrived h2::after{box-shadow:0 0 14px #3DDC84}
+section[data-fx="contacto"].arrived h2::before{background:#3DDC84;box-shadow:0 0 16px #3DDC84}
+
 @media(prefers-reduced-motion:reduce){
   .js #splash{display:none}
   .js .rv{opacity:1;transform:none;transition:none}
@@ -281,8 +313,15 @@ html.locked{overflow:hidden}
 
     <div class="certs-grid">
       <article class="cert-card">
-        <a class="cert-thumb" href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Introduction to Networks">
-          <img src="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" alt="Diploma Cisco Introduction to Networks" loading="lazy">
+        <a class="cert-window" href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Introduction to Networks">
+          <div class="cert-win-bar" aria-hidden="true">
+            <span class="cert-dot red"></span>
+            <span class="cert-dot yellow"></span>
+            <span class="cert-dot green"></span>
+          </div>
+          <div class="cert-win-body">
+            <img src="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" alt="Diploma Cisco Introduction to Networks" loading="lazy">
+          </div>
         </a>
         <h3>Introduction to Networks</h3>
         <p class="meta">Cisco Networking Academy</p>
@@ -292,8 +331,15 @@ html.locked{overflow:hidden}
       </article>
 
       <article class="cert-card">
-        <a class="cert-thumb" href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Switching, Routing, and Wireless Essentials">
-          <img src="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" alt="Diploma Cisco Switching, Routing, and Wireless Essentials" loading="lazy">
+        <a class="cert-window" href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Switching, Routing, and Wireless Essentials">
+          <div class="cert-win-bar" aria-hidden="true">
+            <span class="cert-dot red"></span>
+            <span class="cert-dot yellow"></span>
+            <span class="cert-dot green"></span>
+          </div>
+          <div class="cert-win-body">
+            <img src="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" alt="Diploma Cisco Switching, Routing, and Wireless Essentials" loading="lazy">
+          </div>
         </a>
         <h3>Switching, Routing &amp; Wireless Essentials</h3>
         <p class="meta">Cisco Networking Academy</p>
@@ -304,8 +350,15 @@ html.locked{overflow:hidden}
       </article>
 
       <article class="cert-card">
-        <a class="cert-thumb" href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma CCNAv7 Switching and Routing">
-          <img src="certificados/ccnav7_switching,_routing.png" alt="Diploma CCNAv7 Switching and Routing" loading="lazy">
+        <a class="cert-window" href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma CCNAv7 Switching and Routing">
+          <div class="cert-win-bar" aria-hidden="true">
+            <span class="cert-dot red"></span>
+            <span class="cert-dot yellow"></span>
+            <span class="cert-dot green"></span>
+          </div>
+          <div class="cert-win-body">
+            <img src="certificados/ccnav7_switching,_routing.png" alt="Diploma CCNAv7 Switching and Routing" loading="lazy">
+          </div>
         </a>
         <h3>CCNAv7: Switching &amp; Routing</h3>
         <p class="meta">Cisco Networking Academy</p>
@@ -315,8 +368,15 @@ html.locked{overflow:hidden}
       </article>
 
       <article class="cert-card f">
-        <a class="cert-thumb" href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Técnico instalador de cableado estructurado">
-          <img src="certificados/tec_cab_estructurado.png" alt="Diploma Técnico instalador de cableado estructurado de Capacítate para el empleo" loading="lazy">
+        <a class="cert-window" href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Técnico instalador de cableado estructurado">
+          <div class="cert-win-bar" aria-hidden="true">
+            <span class="cert-dot red"></span>
+            <span class="cert-dot yellow"></span>
+            <span class="cert-dot green"></span>
+          </div>
+          <div class="cert-win-body">
+            <img src="certificados/tec_cab_estructurado.png" alt="Diploma Técnico instalador de cableado estructurado de Capacítate para el empleo" loading="lazy">
+          </div>
         </a>
         <h3>Técnico instalador de cableado estructurado</h3>
         <p class="meta">Capacítate para el empleo</p>
@@ -327,8 +387,15 @@ html.locked{overflow:hidden}
       </article>
 
       <article class="cert-card a">
-        <a class="cert-thumb" href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Técnico en redes IP">
-          <img src="certificados/tec_red_ip.png" alt="Diploma Técnico en redes IP de Capacítate para el empleo" loading="lazy">
+        <a class="cert-window" href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Técnico en redes IP">
+          <div class="cert-win-bar" aria-hidden="true">
+            <span class="cert-dot red"></span>
+            <span class="cert-dot yellow"></span>
+            <span class="cert-dot green"></span>
+          </div>
+          <div class="cert-win-body">
+            <img src="certificados/tec_red_ip.png" alt="Diploma Técnico en redes IP de Capacítate para el empleo" loading="lazy">
+          </div>
         </a>
         <h3>Técnico en redes IP</h3>
         <p class="meta">Capacítate para el empleo</p>
@@ -373,6 +440,20 @@ html.locked{overflow:hidden}
   var d=document,root=d.documentElement;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Configuracion de transicion por seccion */
+  var fxMap={
+    'sobre-mi':{duration:600,curve:'easeOut',ledMs:750},
+    'experiencia':{duration:720,curve:'easeInOut',ledMs:900},
+    'habilidades':{duration:520,curve:'snappy',ledMs:700},
+    'laboratorios':{duration:820,curve:'easeInOut',ledMs:1050},
+    'formacion':{duration:760,curve:'gentle',ledMs:950},
+    'contacto':{duration:640,curve:'easeOut',ledMs:850}
+  };
+
+  d.querySelectorAll('main section[id]').forEach(function(sec){
+    sec.setAttribute('data-fx',sec.id);
+  });
+
   /* 1. Elementos que entran de forma escalonada */
   d.querySelectorAll('section .wrap > *').forEach(function(el){el.classList.add('rv');});
   function startReveals(){
@@ -400,51 +481,4 @@ html.locked{overflow:hidden}
       var ws=d.createElement('span');ws.className='w';
       w.split('').forEach(function(c){var s=d.createElement('span');s.textContent=c;s.style.setProperty('--i',n++);ws.appendChild(s);});
       t.appendChild(ws);
-      if(wi<words.length-1)t.appendChild(d.createTextNode(' '));
-    });
-    root.classList.add('locked');
-    var done=false;
-    function close(){
-      if(done)return;done=true;
-      sp.classList.add('out');root.classList.remove('locked');
-      setTimeout(function(){sp.remove();},800);
-      setTimeout(startReveals,350);
-    }
-    setTimeout(close,4300);
-    sp.addEventListener('click',close);
-    d.addEventListener('keydown',close,{once:true});
-  }
-
-  /* 3. Menú que se ilumina */
-  var navWrap=d.querySelector('nav .wrap');
-  var links=[].slice.call(navWrap.querySelectorAll('a'));
-  var bar=d.createElement('span');bar.className='navline';navWrap.appendChild(bar);
-  var cur=null;
-  function place(){
-    if(!cur){bar.style.opacity=0;return;}
-    bar.style.opacity=1;bar.style.width=cur.offsetWidth+'px';
-    bar.style.transform='translate('+cur.offsetLeft+'px,'+(cur.offsetTop+cur.offsetHeight+2)+'px)';
-  }
-  function setActive(id){
-    cur=null;
-    links.forEach(function(a){
-      var on=id&&a.getAttribute('href')==='#'+id;
-      a.classList.toggle('active',!!on);
-      if(on){cur=a;a.setAttribute('aria-current','true');}else a.removeAttribute('aria-current');
-    });
-    place();
-  }
-  if('IntersectionObserver' in window){
-    var so=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id||'');});
-    },{rootMargin:'-40% 0px -55% 0px'});
-    d.querySelectorAll('main section').forEach(function(sec){so.observe(sec);});
-  }
-  window.addEventListener('scroll',function(){
-    if(window.innerHeight+window.scrollY>=d.body.scrollHeight-4)setActive('contacto');
-  },{passive:true});
-  window.addEventListener('resize',place);
-})();
-</script>
-</body>
-</html>
+      if(wi<words.length-1)t.appendChild(d.createTextNode(' '
