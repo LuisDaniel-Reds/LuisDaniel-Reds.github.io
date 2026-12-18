@@ -7,8 +7,11 @@
   document.documentElement.classList.add('js');
   try{
     var savedTheme=localStorage.getItem('portfolio-theme');
-    if(savedTheme==='light')document.documentElement.setAttribute('data-theme','light');
-  }catch(e){}
+    var theme=savedTheme==='light'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){
+    document.documentElement.setAttribute('data-theme','dark');
+  }
   setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('show-all')},3000);
 })();
 </script>
@@ -35,7 +38,10 @@
     <a href="#laboratorios">Laboratorios <span class="mini-port" aria-hidden="true"></span></a>
     <a href="#formacion">Formación <span class="mini-port" aria-hidden="true"></span></a>
     <a href="#contacto">Contacto <span class="mini-port" aria-hidden="true"></span></a>
-    <button type="button" id="themeToggle" class="theme-btn" aria-pressed="false" aria-label="Cambiar a modo claro">Modo claro</button>
+    <div class="theme-picker" role="group" aria-label="Elegir tema de color">
+      <button type="button" id="themeLight" class="theme-choice" data-theme-choice="light" aria-pressed="false" aria-label="Modo claro" title="Modo claro">☀</button>
+      <button type="button" id="themeDark" class="theme-choice" data-theme-choice="dark" aria-pressed="true" aria-label="Modo oscuro" title="Modo oscuro">☾</button>
+    </div>
   </div>
 </nav>
 
@@ -114,32 +120,32 @@
         </div>
         <div class="apps-list">
           <div class="app-tile">
+            <span class="app-name">Cisco Packet Tracer</span>
             <div class="app-icon-box">
               <img src="img/apps/packet-tracer.png" alt="Cisco Packet Tracer" loading="lazy">
               <span class="app-fallback" aria-hidden="true">PT</span>
             </div>
-            <span class="app-name">Cisco Packet Tracer</span>
           </div>
           <div class="app-tile">
+            <span class="app-name">GNS3</span>
             <div class="app-icon-box">
               <img src="img/apps/gns3.png" alt="GNS3" loading="lazy">
               <span class="app-fallback" aria-hidden="true">G3</span>
             </div>
-            <span class="app-name">GNS3</span>
           </div>
           <div class="app-tile">
+            <span class="app-name">EVE-NG</span>
             <div class="app-icon-box">
               <img src="img/apps/eve-ng.png" alt="EVE-NG" loading="lazy">
               <span class="app-fallback" aria-hidden="true">EV</span>
             </div>
-            <span class="app-name">EVE-NG</span>
           </div>
           <div class="app-tile">
+            <span class="app-name">PNETLab</span>
             <div class="app-icon-box">
               <img src="img/apps/pnetlab.png" alt="PNETLab" loading="lazy">
               <span class="app-fallback" aria-hidden="true">PN</span>
             </div>
-            <span class="app-name">PNETLab</span>
           </div>
         </div>
       </article>
@@ -151,18 +157,18 @@
         </div>
         <div class="apps-list">
           <div class="app-tile">
+            <span class="app-name">PuTTY</span>
             <div class="app-icon-box">
               <img src="img/apps/putty.png" alt="PuTTY" loading="lazy">
               <span class="app-fallback" aria-hidden="true">Pu</span>
             </div>
-            <span class="app-name">PuTTY</span>
           </div>
           <div class="app-tile">
+            <span class="app-name">Tera Term</span>
             <div class="app-icon-box">
               <img src="img/apps/tera-term.png" alt="Tera Term" loading="lazy">
               <span class="app-fallback" aria-hidden="true">TT</span>
             </div>
-            <span class="app-name">Tera Term</span>
           </div>
         </div>
       </article>
@@ -174,25 +180,25 @@
         </div>
         <div class="apps-list">
           <div class="app-tile">
+            <span class="app-name">Wireshark</span>
             <div class="app-icon-box">
               <img src="img/apps/wireshark.png" alt="Wireshark" loading="lazy">
               <span class="app-fallback" aria-hidden="true">WS</span>
             </div>
-            <span class="app-name">Wireshark</span>
           </div>
           <div class="app-tile">
+            <span class="app-name">Nmap</span>
             <div class="app-icon-box">
               <img src="img/apps/nmap.png" alt="Nmap" loading="lazy">
               <span class="app-fallback" aria-hidden="true">NM</span>
             </div>
-            <span class="app-name">Nmap</span>
           </div>
           <div class="app-tile">
+            <span class="app-name">Zabbix</span>
             <div class="app-icon-box">
               <img src="img/apps/zabbix.png" alt="Zabbix" loading="lazy">
               <span class="app-fallback" aria-hidden="true">ZB</span>
             </div>
-            <span class="app-name">Zabbix</span>
           </div>
         </div>
       </article>
@@ -204,32 +210,32 @@
         </div>
         <div class="apps-list">
           <div class="app-tile">
+            <span class="app-name">C++</span>
             <div class="app-icon-box">
               <img src="img/apps/cpp.png" alt="C++" loading="lazy">
               <span class="app-fallback" aria-hidden="true">C++</span>
             </div>
-            <span class="app-name">C++</span>
           </div>
           <div class="app-tile">
+            <span class="app-name">HTML</span>
             <div class="app-icon-box">
               <img src="img/apps/html.png" alt="HTML" loading="lazy">
               <span class="app-fallback" aria-hidden="true">HTML</span>
             </div>
-            <span class="app-name">HTML</span>
           </div>
           <div class="app-tile">
+            <span class="app-name">Python</span>
             <div class="app-icon-box">
               <img src="img/apps/python.png" alt="Python" loading="lazy">
               <span class="app-fallback" aria-hidden="true">PY</span>
             </div>
-            <span class="app-name">Python</span>
           </div>
           <div class="app-tile">
+            <span class="app-name">Visual Studio</span>
             <div class="app-icon-box">
               <img src="img/apps/visual-studio.png" alt="Visual Studio" loading="lazy">
               <span class="app-fallback" aria-hidden="true">VS</span>
             </div>
-            <span class="app-name">Visual Studio</span>
           </div>
         </div>
       </article>
@@ -241,25 +247,25 @@
         </div>
         <div class="apps-list">
           <div class="app-tile">
+            <span class="app-name">Linux</span>
             <div class="app-icon-box">
               <img src="img/apps/linux.png" alt="Linux" loading="lazy">
               <span class="app-fallback" aria-hidden="true">LX</span>
             </div>
-            <span class="app-name">Linux</span>
           </div>
           <div class="app-tile">
+            <span class="app-name">Windows</span>
             <div class="app-icon-box">
               <img src="img/apps/windows.png" alt="Windows" loading="lazy">
               <span class="app-fallback" aria-hidden="true">WN</span>
             </div>
-            <span class="app-name">Windows</span>
           </div>
           <div class="app-tile">
+            <span class="app-name">Docker</span>
             <div class="app-icon-box">
               <img src="img/apps/docker.png" alt="Docker" loading="lazy">
               <span class="app-fallback" aria-hidden="true">DK</span>
             </div>
-            <span class="app-name">Docker</span>
           </div>
         </div>
       </article>
@@ -302,91 +308,97 @@
 
     <h3 class="certs-heading">Certificaciones</h3>
 
-    <div class="certs-viewport">
-      <div class="certs-track">
-        <article class="cert-card">
-          <a class="cert-window" href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Introduction to Networks">
-            <div class="cert-win-bar" aria-hidden="true">
-              <span class="cert-dot red"></span><span class="cert-dot yellow"></span><span class="cert-dot green"></span>
-            </div>
-            <div class="cert-win-body">
-              <img src="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" alt="Diploma Cisco Introduction to Networks" loading="lazy">
-            </div>
-          </a>
-          <h3>Introduction to Networks</h3>
-          <p class="meta">Cisco Networking Academy</p>
-          <div class="cert-links">
-            <p><a href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
-          </div>
-        </article>
+    <div class="certs-carousel" aria-label="Carrusel de certificaciones">
+      <button type="button" class="cert-nav cert-prev" id="certPrev" aria-label="Mover certificaciones a la izquierda" title="Izquierda">‹</button>
 
-        <article class="cert-card">
-          <a class="cert-window" href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Switching, Routing, and Wireless Essentials">
-            <div class="cert-win-bar" aria-hidden="true">
-              <span class="cert-dot red"></span><span class="cert-dot yellow"></span><span class="cert-dot green"></span>
+      <div class="certs-viewport" id="certsViewport">
+        <div class="certs-track">
+          <article class="cert-card">
+            <a class="cert-window" href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Introduction to Networks">
+              <div class="cert-win-bar" aria-hidden="true">
+                <span class="cert-dot red"></span><span class="cert-dot yellow"></span><span class="cert-dot green"></span>
+              </div>
+              <div class="cert-win-body">
+                <img src="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" alt="Diploma Cisco Introduction to Networks" loading="lazy">
+              </div>
+            </a>
+            <h3>Introduction to Networks</h3>
+            <p class="meta">Cisco Networking Academy</p>
+            <div class="cert-links">
+              <p><a href="certificados/ccna_rys_introduction%20_to_networks_page-0001.jpg" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
             </div>
-            <div class="cert-win-body">
-              <img src="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" alt="Diploma Cisco Switching, Routing, and Wireless Essentials" loading="lazy">
-            </div>
-          </a>
-          <h3>Switching, Routing &amp; Wireless Essentials</h3>
-          <p class="meta">Cisco Networking Academy</p>
-          <div class="cert-links">
-            <p><a href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
-            <p><a href="https://www.credly.com/badges/8086e7c8-c540-4228-a7ab-368c8237fae1" target="_blank" rel="noopener noreferrer">Abrir insignia</a></p>
-          </div>
-        </article>
+          </article>
 
-        <article class="cert-card">
-          <a class="cert-window" href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma CCNAv7 Switching and Routing">
-            <div class="cert-win-bar" aria-hidden="true">
-              <span class="cert-dot red"></span><span class="cert-dot yellow"></span><span class="cert-dot green"></span>
+          <article class="cert-card">
+            <a class="cert-window" href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Switching, Routing, and Wireless Essentials">
+              <div class="cert-win-bar" aria-hidden="true">
+                <span class="cert-dot red"></span><span class="cert-dot yellow"></span><span class="cert-dot green"></span>
+              </div>
+              <div class="cert-win-body">
+                <img src="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" alt="Diploma Cisco Switching, Routing, and Wireless Essentials" loading="lazy">
+              </div>
+            </a>
+            <h3>Switching, Routing &amp; Wireless Essentials</h3>
+            <p class="meta">Cisco Networking Academy</p>
+            <div class="cert-links">
+              <p><a href="certificados/ccnasrweupdate20250128-25-tk8sg2_page-0001.jpg" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
+              <p><a href="https://www.credly.com/badges/8086e7c8-c540-4228-a7ab-368c8237fae1" target="_blank" rel="noopener noreferrer">Abrir insignia</a></p>
             </div>
-            <div class="cert-win-body">
-              <img src="certificados/ccnav7_switching,_routing.png" alt="Diploma CCNAv7 Switching and Routing" loading="lazy">
-            </div>
-          </a>
-          <h3>CCNAv7: Switching &amp; Routing</h3>
-          <p class="meta">Cisco Networking Academy</p>
-          <div class="cert-links">
-            <p><a href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
-          </div>
-        </article>
+          </article>
 
-        <article class="cert-card f">
-          <a class="cert-window" href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Técnico instalador de cableado estructurado">
-            <div class="cert-win-bar" aria-hidden="true">
-              <span class="cert-dot red"></span><span class="cert-dot yellow"></span><span class="cert-dot green"></span>
+          <article class="cert-card">
+            <a class="cert-window" href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma CCNAv7 Switching and Routing">
+              <div class="cert-win-bar" aria-hidden="true">
+                <span class="cert-dot red"></span><span class="cert-dot yellow"></span><span class="cert-dot green"></span>
+              </div>
+              <div class="cert-win-body">
+                <img src="certificados/ccnav7_switching,_routing.png" alt="Diploma CCNAv7 Switching and Routing" loading="lazy">
+              </div>
+            </a>
+            <h3>CCNAv7: Switching &amp; Routing</h3>
+            <p class="meta">Cisco Networking Academy</p>
+            <div class="cert-links">
+              <p><a href="certificados/ccnav7_switching,_routing.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
             </div>
-            <div class="cert-win-body">
-              <img src="certificados/tec_cab_estructurado.png" alt="Diploma Técnico instalador de cableado estructurado de Capacítate para el empleo" loading="lazy">
-            </div>
-          </a>
-          <h3>Técnico instalador de cableado estructurado</h3>
-          <p class="meta">Capacítate para el empleo</p>
-          <div class="cert-links">
-            <p><a href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
-            <p><a href="https://capacitateparaelempleo.org/verifica/8de9d485-8674-4663-85f4-b1366288f050/a042dce6-eb8e-4242-94b6-f95f59b4ac73" target="_blank" rel="noopener noreferrer">Abrir enlace</a></p>
-          </div>
-        </article>
+          </article>
 
-        <article class="cert-card a">
-          <a class="cert-window" href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Técnico en redes IP">
-            <div class="cert-win-bar" aria-hidden="true">
-              <span class="cert-dot red"></span><span class="cert-dot yellow"></span><span class="cert-dot green"></span>
+          <article class="cert-card f">
+            <a class="cert-window" href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Técnico instalador de cableado estructurado">
+              <div class="cert-win-bar" aria-hidden="true">
+                <span class="cert-dot red"></span><span class="cert-dot yellow"></span><span class="cert-dot green"></span>
+              </div>
+              <div class="cert-win-body">
+                <img src="certificados/tec_cab_estructurado.png" alt="Diploma Técnico instalador de cableado estructurado de Capacítate para el empleo" loading="lazy">
+              </div>
+            </a>
+            <h3>Técnico instalador de cableado estructurado</h3>
+            <p class="meta">Capacítate para el empleo</p>
+            <div class="cert-links">
+              <p><a href="certificados/tec_cab_estructurado.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
+              <p><a href="https://capacitateparaelempleo.org/verifica/8de9d485-8674-4663-85f4-b1366288f050/a042dce6-eb8e-4242-94b6-f95f59b4ac73" target="_blank" rel="noopener noreferrer">Abrir enlace</a></p>
             </div>
-            <div class="cert-win-body">
-              <img src="certificados/tec_red_ip.png" alt="Diploma Técnico en redes IP de Capacítate para el empleo" loading="lazy">
+          </article>
+
+          <article class="cert-card a">
+            <a class="cert-window" href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer" aria-label="Ver diploma Técnico en redes IP">
+              <div class="cert-win-bar" aria-hidden="true">
+                <span class="cert-dot red"></span><span class="cert-dot yellow"></span><span class="cert-dot green"></span>
+              </div>
+              <div class="cert-win-body">
+                <img src="certificados/tec_red_ip.png" alt="Diploma Técnico en redes IP de Capacítate para el empleo" loading="lazy">
+              </div>
+            </a>
+            <h3>Técnico en redes IP</h3>
+            <p class="meta">Capacítate para el empleo</p>
+            <div class="cert-links">
+              <p><a href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
+              <p><a href="https://capacitateparaelempleo.org/verifica/8de9d485-8674-4663-85f4-b1366288f050/2ee005d3-ea6f-4560-a530-2ecd2ade66a2" target="_blank" rel="noopener noreferrer">Abrir enlace</a></p>
             </div>
-          </a>
-          <h3>Técnico en redes IP</h3>
-          <p class="meta">Capacítate para el empleo</p>
-          <div class="cert-links">
-            <p><a href="certificados/tec_red_ip.png" target="_blank" rel="noopener noreferrer">Abrir diploma</a></p>
-            <p><a href="https://capacitateparaelempleo.org/verifica/8de9d485-8674-4663-85f4-b1366288f050/2ee005d3-ea6f-4560-a530-2ecd2ade66a2" target="_blank" rel="noopener noreferrer">Abrir enlace</a></p>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
+
+      <button type="button" class="cert-nav cert-next" id="certNext" aria-label="Mover certificaciones a la derecha" title="Derecha">›</button>
     </div>
   </div>
 </section>

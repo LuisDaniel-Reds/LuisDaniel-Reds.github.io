@@ -3,6 +3,7 @@
   var d=document,root=d.documentElement;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Respaldo automático de íconos si falla alguna ruta */
   d.querySelectorAll('.app-icon-box img').forEach(function(img){
     function markMissing(){
       var box=img.closest('.app-icon-box');
@@ -12,7 +13,14 @@
     if(img.complete&&img.naturalWidth===0)markMissing();
   });
 
-  var track=d.querySelector('.certs-track');
+  /* Clonar tarjetas del carrusel para desplazamiento continuo con controles */
+  var viewport=d.getElementById('certsViewport');
+  var track=viewport?viewport.querySelector('.certs-track'):null;
+  var prevBtn=d.getElementById('certPrev');
+  var nextBtn=d.getElementById('certNext');
+  var halfWidth=0;
+  var paused=false;
+
   if(track&&!track.dataset.cloned){
     var originals=[].slice.call(track.children);
     originals.forEach(function(card){
@@ -25,25 +33,71 @@
     track.dataset.cloned='1';
   }
 
-  var themeBtn=d.getElementById('themeToggle');
-  function syncThemeBtn(){
-    if(!themeBtn)return;
-    var isLight=root.getAttribute('data-theme')==='light';
-    themeBtn.textContent=isLight?'Modo oscuro':'Modo claro';
-    themeBtn.setAttribute('aria-pressed',isLight?'true':'false');
-    themeBtn.setAttribute('aria-label',isLight?'Cambiar a modo oscuro':'Cambiar a modo claro');
+  function recalcCarousel(){
+    if(!track)return;
+    halfWidth=track.scrollWidth/2;
   }
-  syncThemeBtn();
-  if(themeBtn){
-    themeBtn.addEventListener('click',function(){
-      var nextLight=root.getAttribute('data-theme')!=='light';
-      if(nextLight){root.setAttribute('data-theme','light');}
-      else{root.removeAttribute('data-theme');}
-      try{localStorage.setItem('portfolio-theme',nextLight?'light':'dark');}catch(e){}
-      syncThemeBtn();
-      place();
+  recalcCarousel();
+  window.addEventListener('load',recalcCarousel);
+  window.addEventListener('resize',recalcCarousel);
+
+  function moveCarousel(delta){
+    if(!viewport)return;
+    paused=true;
+    var nextLeft=viewport.scrollLeft+delta;
+    if(halfWidth>0){
+      if(nextLeft<0)viewport.scrollLeft=halfWidth;
+      nextLeft=viewport.scrollLeft+delta;
+    }
+    viewport.scrollTo({left:nextLeft,behavior:reduce?'auto':'smooth'});
+  }
+  if(prevBtn)prevBtn.addEventListener('click',function(){moveCarousel(-260);});
+  if(nextBtn)nextBtn.addEventListener('click',function(){moveCarousel(260);});
+
+  if(viewport&&!reduce){
+    var carousel=viewport.closest('.certs-carousel');
+    if(carousel){
+      carousel.addEventListener('mouseenter',function(){paused=true;});
+      carousel.addEventListener('mouseleave',function(){paused=false;});
+      carousel.addEventListener('focusin',function(){paused=true;});
+      carousel.addEventListener('focusout',function(){paused=false;});
+      carousel.addEventListener('pointerdown',function(){paused=true;});
+    }
+    var lastTs=0;
+    function autoSlide(ts){
+      if(!lastTs)lastTs=ts;
+      var dt=ts-lastTs;
+      lastTs=ts;
+      if(!paused&&halfWidth>0&&viewport.scrollWidth>viewport.clientWidth){
+        viewport.scrollLeft+=dt*0.032;
+        if(viewport.scrollLeft>=halfWidth){
+          viewport.scrollLeft-=halfWidth;
+        }
+      }
+      requestAnimationFrame(autoSlide);
+    }
+    requestAnimationFrame(autoSlide);
+  }
+
+  /* Selector de sol (claro) y luna (oscuro) */
+  var themeBtns=[].slice.call(d.querySelectorAll('[data-theme-choice]'));
+  function applyTheme(mode){
+    var isLight=mode==='light';
+    root.setAttribute('data-theme',isLight?'light':'dark');
+    try{localStorage.setItem('portfolio-theme',isLight?'light':'dark');}catch(e){}
+    themeBtns.forEach(function(btn){
+      var active=btn.getAttribute('data-theme-choice')===(isLight?'light':'dark');
+      btn.setAttribute('aria-pressed',active?'true':'false');
     });
+    if(typeof place==='function')place();
   }
+  var initialTheme=root.getAttribute('data-theme')==='light'?'light':'dark';
+  applyTheme(initialTheme);
+  themeBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      applyTheme(btn.getAttribute('data-theme-choice'));
+    });
+  });
 
   var fxMap={
     'sobre-mi':{duration:600,curve:'easeOut',ledMs:750},
