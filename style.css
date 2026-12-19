@@ -5,6 +5,7 @@
   --nav-bg:rgba(5,6,7,.92);
   --port-bg:#000; --port-well:#1E2830; --port-pin:#D8B04A;
   --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --script:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --body:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 html[data-theme="light"]{
@@ -23,7 +24,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--fiber);outline-offs
 
 nav{border-bottom:1px solid var(--line);background:var(--nav-bg);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5;transition:background-color .25s ease,border-color .25s ease}
 nav .wrap{position:relative;display:flex;gap:.85rem 1rem;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem;align-items:center}
-nav strong{font:600 1.25rem var(--head);margin-right:auto}
+nav strong{font:italic 600 1.55rem/1 var(--script);letter-spacing:.01em;margin-right:auto}
 nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;display:inline-flex;align-items:center;gap:.35rem}
 nav a:hover,nav a.active{color:var(--jacket)}
 
@@ -60,9 +61,30 @@ nav a:hover,nav a.active{color:var(--jacket)}
 .theme-choice[aria-pressed="true"]{background:var(--jacket);color:#fff}
 
 h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
-h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;letter-spacing:-.01em;max-width:14ch}
+h1.hero-name{
+  font-family:var(--script);font-style:italic;font-weight:600;
+  font-size:clamp(2.8rem,7.2vw,4.9rem);line-height:1.02;letter-spacing:-.005em;
+  max-width:16ch
+}
 h2{position:relative;padding-bottom:1rem;font-size:2rem;font-weight:600;margin-bottom:1.25rem}
 h3{font-size:1.4rem;font-weight:600}
+
+/* Animación tipo escritura letra por letra para el nombre */
+.tw-word{display:inline-block;white-space:nowrap}
+.tw-char{
+  display:inline-block;opacity:0;
+  transform:translateY(.32em) skewX(-8deg);
+  clip-path:inset(0 100% 0 0);
+  transition:opacity .26s ease,transform .32s cubic-bezier(.22,1,.36,1),clip-path .32s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--td,0ms)
+}
+.tw-ready .tw-char{
+  opacity:1;transform:translateY(0) skewX(0);clip-path:inset(0 0 0 0)
+}
+.show-all .tw-char{
+  opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important
+}
+
 section{padding:3.5rem 0;border-top:1px solid var(--line)}
 .hero{padding:4rem 0 3rem;border-top:0}
 .hero-top{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
@@ -70,11 +92,11 @@ section{padding:3.5rem 0;border-top:1px solid var(--line)}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .lead{font-size:1.2rem;max-width:40rem;color:var(--muted);margin:1.25rem 0 0}
 .cta{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
-.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:3px;font-weight:600;text-decoration:none;border:2px solid var(--jacket)}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:3px;font-weight:600;text-decoration:none;border:2px solid var(--jacket);transition:background-color .2s ease,border-color .2s ease,color .2s ease}
 .btn.ghost{color:var(--jacket)}
 .btn.icon{width:3.1rem;height:3.1rem;padding:0;display:inline-flex;align-items:center;justify-content:center;font:700 1.3rem/1 Arial,Helvetica,sans-serif;letter-spacing:-.04em}
 .btn.icon svg{width:1.5rem;height:1.5rem}
-.btn:hover{background:#fff;border-color:#fff;color:#000}
+.btn:hover{background:var(--btn);border-color:var(--btn);color:#fff}
 
 @keyframes blink{50%{opacity:.25}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
@@ -217,9 +239,10 @@ section[data-fx="contacto"].arrived h2::before{background:#3DDC84;box-shadow:0 0
   .mini-port::before{animation:none}
   .certs-viewport{scroll-behavior:auto}
   .cert-win-body img{transition:none}
-  .js #splash{display:none}
+  .js #splash{display:none;animation:none}
   .js .rv{opacity:1;transform:none;transition:none}
   .js h2::after{transform:none;transition:none}
   .js h2::before{background:#3DDC84;box-shadow:0 0 8px #3DDC84;transition:none;animation:none}
   .navline{transition:none}
+  .tw-char{opacity:1;transform:none;clip-path:none;transition:none}
 }

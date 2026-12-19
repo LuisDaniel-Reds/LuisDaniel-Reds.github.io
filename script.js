@@ -3,6 +3,46 @@
   var d=document,root=d.documentElement;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Preparar animación letra por letra en elementos con [data-typewriter] */
+  var typewriterEls=[].slice.call(d.querySelectorAll('[data-typewriter]'));
+  typewriterEls.forEach(function(el){
+    var text=(el.textContent||'').trim();
+    if(!text)return;
+    el.setAttribute('aria-label',text);
+    el.textContent='';
+    var words=text.split(/\s+/);
+    var charIndex=0;
+    words.forEach(function(word,wIdx){
+      var wordSpan=d.createElement('span');
+      wordSpan.className='tw-word';
+      wordSpan.setAttribute('aria-hidden','true');
+      [].forEach.call(word,function(ch){
+        var chSpan=d.createElement('span');
+        chSpan.className='tw-char';
+        chSpan.style.setProperty('--td',(charIndex*48)+'ms');
+        chSpan.textContent=ch;
+        wordSpan.appendChild(chSpan);
+        charIndex++;
+      });
+      el.appendChild(wordSpan);
+      if(wIdx<words.length-1){
+        var space=d.createElement('span');
+        space.className='tw-char';
+        space.setAttribute('aria-hidden','true');
+        space.style.setProperty('--td',(charIndex*48)+'ms');
+        space.innerHTML='&nbsp;';
+        el.appendChild(space);
+        charIndex++;
+      }
+    });
+  });
+
+  function playTypewriters(){
+    typewriterEls.forEach(function(el){
+      el.classList.add('tw-ready');
+    });
+  }
+
   /* Respaldo automático de íconos si falla alguna ruta */
   d.querySelectorAll('.app-icon-box img').forEach(function(img){
     function markMissing(){
@@ -79,6 +119,21 @@
     requestAnimationFrame(autoSlide);
   }
 
+  /* Barra indicadora de navegación (se crea antes de applyTheme para evitar error) */
+  var nav=d.querySelector('nav');
+  var navWrap=nav?nav.querySelector('.wrap'):null;
+  var links=navWrap?[].slice.call(navWrap.querySelectorAll('a')):[];
+  var bar=navWrap?d.createElement('span'):null;
+  if(bar&&navWrap){bar.className='navline';navWrap.appendChild(bar);}
+  var cur=null,manualScroll=false;
+
+  function place(){
+    if(!bar)return;
+    if(!cur){bar.style.opacity=0;return;}
+    bar.style.opacity=1;bar.style.width=cur.offsetWidth+'px';
+    bar.style.transform='translate('+cur.offsetLeft+'px,'+(cur.offsetTop+cur.offsetHeight+2)+'px)';
+  }
+
   /* Selector de sol (claro) y luna (oscuro) */
   var themeBtns=[].slice.call(d.querySelectorAll('[data-theme-choice]'));
   function applyTheme(mode){
@@ -89,7 +144,7 @@
       var active=btn.getAttribute('data-theme-choice')===(isLight?'light':'dark');
       btn.setAttribute('aria-pressed',active?'true':'false');
     });
-    if(typeof place==='function')place();
+    place();
   }
   var initialTheme=root.getAttribute('data-theme')==='light'?'light':'dark';
   applyTheme(initialTheme);
@@ -129,8 +184,11 @@
   }
 
   var sp=d.getElementById('splash');
-  if(!sp||reduce){if(sp)sp.remove();startReveals();}
-  else{
+  if(!sp||reduce){
+    if(sp)sp.remove();
+    startReveals();
+    playTypewriters();
+  }else{
     var t=d.getElementById('spText'),words=t.textContent.trim().split(' '),n=0;
     t.textContent='';
     words.forEach(function(w,wi){
@@ -145,25 +203,16 @@
       if(done)return;done=true;
       sp.classList.add('out');root.classList.remove('locked');
       setTimeout(function(){sp.remove();},800);
-      setTimeout(startReveals,350);
+      setTimeout(function(){
+        startReveals();
+        playTypewriters();
+      },220);
     }
     setTimeout(close,4300);
     sp.addEventListener('click',close);
     d.addEventListener('keydown',close,{once:true});
   }
 
-  var nav=d.querySelector('nav');
-  var navWrap=nav.querySelector('.wrap');
-  var links=[].slice.call(navWrap.querySelectorAll('a'));
-  var bar=d.createElement('span');bar.className='navline';navWrap.appendChild(bar);
-  var cur=null,manualScroll=false;
-
-  function place(){
-    if(!bar)return;
-    if(!cur){bar.style.opacity=0;return;}
-    bar.style.opacity=1;bar.style.width=cur.offsetWidth+'px';
-    bar.style.transform='translate('+cur.offsetLeft+'px,'+(cur.offsetTop+cur.offsetHeight+2)+'px)';
-  }
   function setActive(id){
     cur=null;
     links.forEach(function(a){
