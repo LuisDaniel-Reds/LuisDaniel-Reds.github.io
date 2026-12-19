@@ -159,6 +159,7 @@
   var cur=null,manualScroll=false;
 
   function place(){
+    if(!bar)return;
     if(!cur){bar.style.opacity=0;return;}
     bar.style.opacity=1;bar.style.width=cur.offsetWidth+'px';
     bar.style.transform='translate('+cur.offsetLeft+'px,'+(cur.offsetTop+cur.offsetHeight+2)+'px)';
