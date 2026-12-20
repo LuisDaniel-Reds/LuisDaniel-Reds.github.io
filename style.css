@@ -1,29 +1,29 @@
 :root {
-  --bg: #05070a;
-  --surface: #0d1117;
-  --fg: #e6edf3;
-  --muted: #9aa6b2;
-  --line: rgba(148, 163, 184, 0.2);
+  --bg: #0b1324;
+  --surface: #132238;
+  --fg: #f8fafc;
+  --muted: #b8c7dc;
+  --line: rgba(212, 168, 67, 0.22);
   --jacket: #3b82f6;
-  --fiber: #eab308;
-  --aqua: #06b6d4;
-  --btn-bg: transparent;
-  --btn-border: rgba(148, 163, 184, 0.35);
-  --btn-hover-bg: rgba(59, 130, 246, 0.14);
+  --fiber: #d4a843;
+  --aqua: #60a5fa;
+  --btn-bg: rgba(248, 250, 252, 0.04);
+  --btn-border: rgba(212, 168, 67, 0.45);
+  --btn-hover-bg: rgba(212, 168, 67, 0.16);
 }
 
 html[data-theme="light"] {
-  --bg: #f8fafc;
+  --bg: #eef4fb;
   --surface: #ffffff;
   --fg: #0f172a;
-  --muted: #475569;
-  --line: rgba(15, 23, 42, 0.14);
-  --jacket: #2563eb;
-  --fiber: #ca8a04;
-  --aqua: #0891b2;
+  --muted: #3b4d66;
+  --line: rgba(29, 78, 216, 0.18);
+  --jacket: #1d4ed8;
+  --fiber: #8f6510;
+  --aqua: #2563eb;
   --btn-bg: #ffffff;
-  --btn-border: rgba(15, 23, 42, 0.25);
-  --btn-hover-bg: rgba(37, 99, 235, 0.1);
+  --btn-border: rgba(143, 101, 16, 0.65);
+  --btn-hover-bg: rgba(143, 101, 16, 0.12);
 }
 
 * { box-sizing: border-box; }
@@ -88,7 +88,7 @@ nav a {
   font-size: 0.9rem;
   opacity: 0.88;
 }
-nav a:hover { color: var(--jacket); opacity: 1; }
+nav a:hover { color: var(--fiber); opacity: 1; }
 
 .theme-picker {
   display: inline-flex;
@@ -247,9 +247,13 @@ dd { margin: 0; }
   font-size: 0.92rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.btn:hover { background: var(--btn-hover-bg); border-color: var(--jacket); }
+.btn:hover { background: var(--btn-hover-bg); border-color: var(--fiber); }
+html[data-theme="light"] .btn:hover {
+  color: #0f172a;
+  border-color: var(--fiber);
+}
 .btn.icon { width: 42px; height: 42px; padding: 0; }
 .btn.icon svg { width: 18px; height: 18px; }
 
@@ -331,9 +335,14 @@ footer { padding: 2rem 0; color: var(--muted); font-size: 0.85rem; text-align: c
   cursor: pointer;
 }
 .ev-tab.active {
-  background: var(--jacket);
-  color: #fff;
+  background: var(--fiber);
+  color: #0b1324;
   border-color: transparent;
+  font-weight: 600;
+}
+html[data-theme="light"] .ev-tab.active {
+  background: var(--jacket);
+  color: #ffffff;
 }
 
 .ev-modal-body {
