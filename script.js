@@ -57,16 +57,17 @@ document.querySelectorAll('.app-icon-box img').forEach(img => {
   next.addEventListener('click', () => viewport.scrollBy({ left: 290, behavior: 'smooth' }));
 })();
 
-/* Mini ventana (Modal) de Evidencia en Campo */
+/* Mini ventana (Modal) reutilizable: Campo y Apps */
 (function () {
   const modal = document.getElementById('evidenciaModal');
-  const openBtn = document.getElementById('openEvidencia');
+  const openCampoBtn = document.getElementById('openEvidencia');
+  const titleEl = document.getElementById('evModalTitle');
+  const tabsEl = document.getElementById('evTabs');
   const body = document.getElementById('evModalBody');
-  const tabs = modal ? modal.querySelectorAll('.ev-tab') : [];
   const cache = {};
   const REPO = 'LuisDaniel-Reds/evidencia-campo-redes';
 
-  if (!modal || !openBtn || !body) return;
+  if (!modal || !body || !titleEl || !tabsEl) return;
 
   async function loadFolder(folder) {
     body.innerHTML = '<p class="ev-status">Cargando fotos...</p>';
@@ -74,36 +75,51 @@ document.querySelectorAll('.app-icon-box img').forEach(img => {
     if (!cache[folder]) {
       try {
         const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${folder}`);
-        if (!res.ok) throw new Error('Error al consultar GitHub');
-        const files = await res.json();
-        cache[folder] = Array.isArray(files)
-          ? files.filter(f => f.type === 'file' && /\.(jpe?g|png|webp|gif)$/i.test(f.name))
-          : [];
+        if (res.status === 404) {
+          cache[folder] = [];
+        } else {
+          if (!res.ok) throw new Error('Error al consultar GitHub');
+          const files = await res.json();
+          cache[folder] = Array.isArray(files)
+            ? files.filter(f => f.type === 'file' && /\.(jpe?g|png|webp|gif)$/i.test(f.name))
+            : [];
+        }
       } catch (err) {
-        body.innerHTML = `<p class="ev-status">No se pudieron cargar las fotos. <a href="https://github.com/${REPO}/tree/main/${folder}" target="_blank" rel="noopener noreferrer">Abrir carpeta en GitHub</a></p>`;
+        body.innerHTML = `<p class="ev-status">No se pudieron cargar las fotos. <a href="https://github.com/${REPO}/tree/main/${folder}" target="_blank" rel="noopener noreferrer">Abrir en GitHub</a></p>`;
         return;
       }
     }
 
     const imgs = cache[folder];
     if (!imgs.length) {
-      body.innerHTML = '<p class="ev-status">No hay imágenes en esta carpeta todavía.</p>';
+      body.innerHTML = `<p class="ev-status">Aún no hay fotos en <strong>${folder}</strong>. <a href="https://github.com/${REPO}" target="_blank" rel="noopener noreferrer">Ver repositorio</a></p>`;
       return;
     }
 
     body.innerHTML = imgs.map(file => `
       <a href="${file.download_url}" target="_blank" rel="noopener noreferrer" title="${file.name}">
-        <img src="${file.download_url}" alt="${file.name}" loading="lazy">
+        <img src="${file.download_url}" alt="${file.name}" loading="lazy" decoding="async">
       </a>
     `).join('');
   }
 
-  function openModal() {
+  function openModal({ title, showTabs, folder }) {
+    titleEl.textContent = title;
+    tabsEl.hidden = !showTabs;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    const activeTab = modal.querySelector('.ev-tab.active');
-    if (activeTab) loadFolder(activeTab.dataset.folder);
+
+    if (showTabs) {
+      const activeTab = tabsEl.querySelector('.ev-tab.active') || tabsEl.querySelector('.ev-tab');
+      if (activeTab) {
+        tabsEl.querySelectorAll('.ev-tab').forEach(t => t.classList.remove('active'));
+        activeTab.classList.add('active');
+        loadFolder(activeTab.dataset.folder);
+      }
+    } else if (folder) {
+      loadFolder(folder);
+    }
   }
 
   function closeModal() {
@@ -112,21 +128,37 @@ document.querySelectorAll('.app-icon-box img').forEach(img => {
     document.body.style.overflow = '';
   }
 
-  openBtn.addEventListener('click', openModal);
+  if (openCampoBtn) {
+    openCampoBtn.addEventListener('click', () => {
+      openModal({ title: 'evidencia-campo-redes', showTabs: true });
+    });
+  }
 
-  modal.querySelectorAll('[data-close-modal]').forEach(el => {
-    el.addEventListener('click', closeModal);
+  document.addEventListener('click', e => {
+    const appTile = e.target.closest('.app-tile.is-interactive[data-app-folder]');
+    if (appTile) {
+      openModal({
+        title: appTile.dataset.appTitle || appTile.dataset.appFolder,
+        showTabs: false,
+        folder: appTile.dataset.appFolder
+      });
+      return;
+    }
+
+    const tab = e.target.closest('#evTabs .ev-tab');
+    if (tab) {
+      tabsEl.querySelectorAll('.ev-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      loadFolder(tab.dataset.folder);
+      return;
+    }
+
+    if (e.target.closest('[data-close-modal]')) {
+      closeModal();
+    }
   });
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
-  });
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      loadFolder(tab.dataset.folder);
-    });
   });
 })();

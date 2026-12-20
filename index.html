@@ -99,7 +99,7 @@
     </article>
 
     <div class="cta section-cta">
-      <button type="button" class="btn ghost" id="openEvidencia">
+      <button type="button" class="btn ghost" id="openEvidencia" data-mode="campo">
         Ver evidencia fotográfica en campo
       </button>
     </div>
@@ -228,13 +228,13 @@
               <span class="app-fallback" aria-hidden="true">PY</span>
             </div>
           </div>
-          <div class="app-tile">
+          <button type="button" class="app-tile is-interactive" data-app-folder="visual-studio" data-app-title="Visual Studio — Evidencia" aria-label="Ver fotos de Visual Studio">
             <span class="app-name">Visual Studio</span>
             <div class="app-icon-box">
               <img src="img/apps/visual-studio.png" alt="Visual Studio" width="28" height="28" loading="lazy" decoding="async">
               <span class="app-fallback" aria-hidden="true">VS</span>
             </div>
-          </div>
+          </button>
         </div>
       </article>
 
@@ -443,7 +443,7 @@
       <button type="button" class="ev-close" data-close-modal aria-label="Cerrar ventana">×</button>
     </div>
 
-    <div class="ev-tabs" role="tablist">
+    <div class="ev-tabs" id="evTabs" role="tablist">
       <button type="button" class="ev-tab active" data-folder="site-mdf-idf">SITE / MDF / IDF</button>
       <button type="button" class="ev-tab" data-folder="tuberia-charola">Tubería y charola</button>
       <button type="button" class="ev-tab" data-folder="fluke">Fluke</button>

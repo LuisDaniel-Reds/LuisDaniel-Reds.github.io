@@ -222,11 +222,16 @@ dd { margin: 0; }
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  width: 100%;
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--line);
   border-radius: 8px;
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  text-align: left;
   font-size: 0.82rem;
-  transition: border-color 0.18s ease, background 0.18s ease;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
 }
 .app-tile:hover {
   border-color: var(--jacket);
@@ -234,6 +239,15 @@ dd { margin: 0; }
 }
 .folder-box.f .app-tile:hover { border-color: var(--fiber); }
 .folder-box.a .app-tile:hover { border-color: var(--aqua); }
+.app-tile.is-interactive {
+  cursor: pointer;
+  border-color: var(--btn-border);
+}
+.app-tile.is-interactive:hover,
+.app-tile.is-interactive:focus-visible {
+  border-color: var(--fiber);
+  transform: translateY(-1px);
+}
 .app-icon-box { position: relative; width: 28px; height: 28px; display: grid; place-items: center; flex-shrink: 0; }
 .app-icon-box img { width: 100%; height: 100%; object-fit: contain; }
 .app-fallback { display: none; font-size: 0.7rem; font-weight: 700; color: var(--muted); }
@@ -346,7 +360,8 @@ html[data-theme="light"] .btn:focus-visible {
 nav a:focus-visible,
 .theme-choice:focus-visible,
 .cert-nav:focus-visible,
-.ev-close:focus-visible {
+.ev-close:focus-visible,
+.app-tile.is-interactive:focus-visible {
   outline: 2px solid var(--fiber);
   outline-offset: 2px;
 }
@@ -422,6 +437,7 @@ footer { padding: 2rem 0; color: var(--muted); font-size: 0.85rem; text-align: c
   padding: 0.7rem 1rem;
   border-bottom: 1px solid var(--line);
 }
+.ev-tabs[hidden] { display: none; }
 
 .ev-tab {
   background: transparent;
@@ -482,6 +498,7 @@ html[data-theme="light"] .ev-tab.active {
   color: var(--muted);
   padding: 2rem 0;
 }
+.ev-status a { color: var(--jacket); }
 
 @media (max-width: 720px) {
   .hero-top, .grid2 { grid-template-columns: 1fr; }
