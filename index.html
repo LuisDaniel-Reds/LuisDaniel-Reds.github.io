@@ -110,12 +110,11 @@
       <p>Rastreé, etiqueté y certifiqué enlaces de cobre y fibra, entregando en tiempo y forma con el 100% de nodos validados en capa física.</p>
     </article>
 
-    <p class="meta">
-      Evidencia fotográfica organizada por carpetas:
-      <a href="https://github.com/LuisDaniel-Reds/evidencia-campo-redes" target="_blank" rel="noopener noreferrer">
-        Ver repositorio de evidencia en GitHub
-      </a>
-    </p>
+    <div class="cta" style="margin-top: 1.5rem;">
+      <button type="button" class="btn ghost" id="openEvidencia">
+        Ver evidencia fotográfica en campo
+      </button>
+    </div>
   </div>
 </section>
 
@@ -442,6 +441,33 @@
 <footer>
   <div class="wrap">© 2026 Luis Daniel Lira Anzures. Hecho con HTML y publicado en GitHub Pages.</div>
 </footer>
+
+<div id="evidenciaModal" class="ev-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="evModalTitle">
+  <div class="ev-modal-backdrop" data-close-modal></div>
+  <div class="ev-modal-window">
+    <div class="ev-modal-bar">
+      <div class="ev-dots" aria-hidden="true">
+        <span class="ev-dot red"></span>
+        <span class="ev-dot yellow"></span>
+        <span class="ev-dot green"></span>
+      </div>
+      <strong id="evModalTitle">evidencia-campo-redes</strong>
+      <button type="button" class="ev-close" data-close-modal aria-label="Cerrar ventana">×</button>
+    </div>
+
+    <div class="ev-tabs" role="tablist">
+      <button type="button" class="ev-tab active" data-folder="site-mdf-idf">SITE / MDF / IDF</button>
+      <button type="button" class="ev-tab" data-folder="tuberia-charola">Tubería y charola</button>
+      <button type="button" class="ev-tab" data-folder="fluke">Fluke</button>
+      <button type="button" class="ev-tab" data-folder="etiquetado">Etiquetado</button>
+      <button type="button" class="ev-tab" data-folder="biometricos">Biométricos</button>
+    </div>
+
+    <div class="ev-modal-body" id="evModalBody">
+      <p class="ev-status">Selecciona una carpeta para cargar las fotos...</p>
+    </div>
+  </div>
+</div>
 
 <script src="script.js" defer></script>
 </body>
